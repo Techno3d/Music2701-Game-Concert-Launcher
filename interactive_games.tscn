@@ -6,6 +6,10 @@
 [sub_resource type="LabelSettings" id="LabelSettings_0ex7h"]
 font_size = 25
 
+[sub_resource type="LabelSettings" id="LabelSettings_xji6g"]
+font_size = 18
+font_color = Color(0.87, 0.87, 0.87, 0.827451)
+
 [node name="InteractiveGames" type="Control" unique_id=1570917986 node_paths=PackedStringArray("start_card")]
 layout_mode = 3
 anchors_preset = 15
@@ -14,7 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xji6g")
-start_card = NodePath("HBoxContainer/LiveSFXCard")
+start_card = NodePath("CardContainer/LiveSFXCard")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=267128203]
 layout_mode = 1
@@ -36,14 +40,26 @@ grow_vertical = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 
-[node name="Label" type="Label" parent="MarginContainer" unique_id=1320624465]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1841794787]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1320624465]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "INTERACTIVE GAMES"
 label_settings = SubResource("LabelSettings_0ex7h")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1672151832]
+[node name="Collected" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1645500792]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "(0/4)"
+label_settings = SubResource("LabelSettings_xji6g")
+vertical_alignment = 2
+
+[node name="CardContainer" type="HBoxContainer" parent="." unique_id=1672151832]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -58,21 +74,21 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 150
 
-[node name="ChatControlCard" parent="HBoxContainer" unique_id=1078940829 instance=ExtResource("2_y2dae")]
+[node name="ChatControlCard" parent="CardContainer" unique_id=1078940829 instance=ExtResource("2_y2dae")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../NoteBlockCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../LiveSFXCard")
 game_name = "Audience Control"
 
-[node name="LiveSFXCard" parent="HBoxContainer" unique_id=987252293 instance=ExtResource("2_y2dae")]
+[node name="LiveSFXCard" parent="CardContainer" unique_id=987252293 instance=ExtResource("2_y2dae")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../ChatControlCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../NoteBlockCard")
 game_name = "Live SFX"
 
-[node name="NoteBlockCard" parent="HBoxContainer" unique_id=930951584 instance=ExtResource("2_y2dae")]
+[node name="NoteBlockCard" parent="CardContainer" unique_id=930951584 instance=ExtResource("2_y2dae")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../LiveSFXCard")
 focus_neighbor_top = NodePath("../..")

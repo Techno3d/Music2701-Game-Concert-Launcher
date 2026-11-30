@@ -6,6 +6,10 @@
 [sub_resource type="LabelSettings" id="LabelSettings_0ex7h"]
 font_size = 25
 
+[sub_resource type="LabelSettings" id="LabelSettings_2fdmf"]
+font_size = 18
+font_color = Color(0.87, 0.87, 0.87, 0.827451)
+
 [node name="LivePerf" type="Control" unique_id=1570917986 node_paths=PackedStringArray("start_card")]
 layout_mode = 3
 anchors_preset = 15
@@ -14,7 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0ex7h")
-start_card = NodePath("HBoxContainer/CannizzoCard")
+start_card = NodePath("CardContainer/CannizzoCard")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=267128203]
 layout_mode = 1
@@ -36,14 +40,26 @@ grow_vertical = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 
-[node name="Label" type="Label" parent="MarginContainer" unique_id=1320624465]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=880300388]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1320624465]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "LIVE PERFORMANCES"
 label_settings = SubResource("LabelSettings_0ex7h")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1672151832]
+[node name="Collected" type="Label" parent="MarginContainer/HBoxContainer" unique_id=642050896]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "(0/4)"
+label_settings = SubResource("LabelSettings_2fdmf")
+vertical_alignment = 2
+
+[node name="CardContainer" type="HBoxContainer" parent="." unique_id=1672151832]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -58,14 +74,14 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 250
 
-[node name="CannizzoCard" parent="HBoxContainer" unique_id=1078940829 instance=ExtResource("1_pu7dv")]
+[node name="CannizzoCard" parent="CardContainer" unique_id=1078940829 instance=ExtResource("1_pu7dv")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../FrenchHornCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../FrenchHornCard")
 game_name = "Cannizzo Brothers"
 
-[node name="FrenchHornCard" parent="HBoxContainer" unique_id=987252293 instance=ExtResource("1_pu7dv")]
+[node name="FrenchHornCard" parent="CardContainer" unique_id=987252293 instance=ExtResource("1_pu7dv")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../CannizzoCard")
 focus_neighbor_top = NodePath("../..")

@@ -6,6 +6,10 @@
 [sub_resource type="LabelSettings" id="LabelSettings_7svuk"]
 font_size = 25
 
+[sub_resource type="LabelSettings" id="LabelSettings_5qtyt"]
+font_size = 18
+font_color = Color(0.87, 0.87, 0.87, 0.827451)
+
 [node name="RythymGames" type="Control" unique_id=1227794320 node_paths=PackedStringArray("start_card")]
 layout_mode = 3
 anchors_preset = 15
@@ -13,11 +17,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-focus_neighbor_bottom = NodePath("HBoxContainer/IshaanCard")
+focus_neighbor_bottom = NodePath("CardContainer/IshaanCard")
 focus_mode = 2
 mouse_filter = 1
 script = ExtResource("1_8g7tt")
-start_card = NodePath("HBoxContainer/IshaanCard")
+start_card = NodePath("CardContainer/IshaanCard")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1486629820]
 layout_mode = 1
@@ -39,14 +43,26 @@ grow_vertical = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 
-[node name="Label" type="Label" parent="MarginContainer" unique_id=391614815]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1890273047]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="MarginContainer/HBoxContainer" unique_id=391614815]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "RHYTHM GAMES"
 label_settings = SubResource("LabelSettings_7svuk")
 
-[node name="HBoxContainer" type="GridContainer" parent="." unique_id=1323052981]
+[node name="Collected" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1718579858]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "(0/4)"
+label_settings = SubResource("LabelSettings_5qtyt")
+vertical_alignment = 2
+
+[node name="CardContainer" type="GridContainer" parent="." unique_id=1323052981]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -63,7 +79,7 @@ theme_override_constants/h_separation = 250
 theme_override_constants/v_separation = 150
 columns = 2
 
-[node name="IshaanCard" parent="HBoxContainer" unique_id=488997937 instance=ExtResource("1_afa4q")]
+[node name="IshaanCard" parent="CardContainer" unique_id=488997937 instance=ExtResource("1_afa4q")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../GDGBACard")
 focus_neighbor_top = NodePath("../..")
@@ -71,7 +87,7 @@ focus_neighbor_right = NodePath("../GDGBACard")
 focus_neighbor_bottom = NodePath("../GuitarCtrlCard")
 game_name = "Ishaan"
 
-[node name="GDGBACard" parent="HBoxContainer" unique_id=114839480 instance=ExtResource("1_afa4q")]
+[node name="GDGBACard" parent="CardContainer" unique_id=114839480 instance=ExtResource("1_afa4q")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../IshaanCard")
 focus_neighbor_top = NodePath("../..")
@@ -79,7 +95,7 @@ focus_neighbor_right = NodePath("../IshaanCard")
 focus_neighbor_bottom = NodePath("../SekaiCard")
 game_name = "Geometry Dash"
 
-[node name="GuitarCtrlCard" parent="HBoxContainer" unique_id=1730848848 instance=ExtResource("1_afa4q")]
+[node name="GuitarCtrlCard" parent="CardContainer" unique_id=1730848848 instance=ExtResource("1_afa4q")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../SekaiCard")
 focus_neighbor_top = NodePath("../IshaanCard")
@@ -87,7 +103,7 @@ focus_neighbor_right = NodePath("../SekaiCard")
 focus_neighbor_bottom = NodePath("../IshaanCard")
 game_name = "Guitar Game"
 
-[node name="SekaiCard" parent="HBoxContainer" unique_id=1078940829 instance=ExtResource("1_afa4q")]
+[node name="SekaiCard" parent="CardContainer" unique_id=1078940829 instance=ExtResource("1_afa4q")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../GuitarCtrlCard")
 focus_neighbor_top = NodePath("../GDGBACard")

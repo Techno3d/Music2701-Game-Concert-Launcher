@@ -11,6 +11,9 @@ func _ready() -> void:
 		ObsWebsocket.password = password.text
 		ObsWebsocket.establish_connection()
 	)
+	ObsWebsocket.connection_closed.connect(func():
+		print("rip")
+		ObsWebsocket.break_connection(""))
 	ObsWebsocket.connection_authenticated.connect(func():
 		connected_lbl.show()
 		await get_tree().create_timer(2).timeout

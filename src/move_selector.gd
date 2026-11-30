@@ -1,7 +1,7 @@
 class_name MoveSelector
 extends Panel
 
-var selector_list: Array[Control]
+var selector_list: Array[GenreScreen]
 var current_idx := 0
 var length := 0
 var screen_width := 0
@@ -10,8 +10,13 @@ var is_focused := false
 @onready var right_arrow: TextureRect = $MarginContainer/RightArrow
 @onready var left_arrow: TextureRect = $MarginContainer/LeftArrow
 
-func setup(selectors: Array[Control], idx, width) -> void :
+func setup(selectors: Array[GenreScreen], idx, width) -> void :
 	selector_list = selectors
+	for screen in selector_list:
+		screen.all_collected.connect(func():
+			show_arrows()
+			grab_focus()
+		)
 	current_idx = idx
 	length = selector_list.size()
 	self.screen_width = width
@@ -28,7 +33,7 @@ func _ready() -> void:
 
 func show_arrows():
 	# Right side
-	if(current_idx == length):
+	if(current_idx == length or !selector_list[current_idx].all_cards_collected):
 		right_arrow.hide()
 	else:
 		right_arrow.show()

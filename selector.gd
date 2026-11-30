@@ -5,10 +5,10 @@ extends Control
 
 func _ready() -> void:
 	var selector_size = selector_categories.size()
-	var selector_list: Array[Control] = []
+	var selector_list: Array[GenreScreen] = []
 	# selector_list.append(self)
 	for i in range(selector_size):
-		var selector: Control = selector_categories.get(i).instantiate()
+		var selector: GenreScreen = selector_categories.get(i).instantiate()
 		selector.position = Vector2(size.x*(i+1), 0)
 		selector.focus_neighbor_top = move_selector.get_path()
 		selector.focus_next = move_selector.get_path()
