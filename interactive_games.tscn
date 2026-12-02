@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xdofyp87sqac" path="res://src/genre_screen.gd" id="1_xji6g"]
 [ext_resource type="PackedScene" uid="uid://de4xfx5x8tjo3" path="res://game_card.tscn" id="2_y2dae"]
+[ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="3_y2dae"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0ex7h"]
 font_size = 25
@@ -9,6 +10,21 @@ font_size = 25
 [sub_resource type="LabelSettings" id="LabelSettings_xji6g"]
 font_size = 18
 font_color = Color(0.87, 0.87, 0.87, 0.827451)
+
+[sub_resource type="Resource" id="Resource_en5ip"]
+script = ExtResource("3_y2dae")
+scene_name = "Audience Control"
+metadata/_custom_type_script = "uid://berbse0c5vpgv"
+
+[sub_resource type="Resource" id="Resource_iop10"]
+script = ExtResource("3_y2dae")
+scene_name = "Live SFX"
+metadata/_custom_type_script = "uid://berbse0c5vpgv"
+
+[sub_resource type="Resource" id="Resource_xttew"]
+script = ExtResource("3_y2dae")
+scene_name = "Noteblocks"
+metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
 [node name="InteractiveGames" type="Control" unique_id=1570917986 node_paths=PackedStringArray("start_card")]
 layout_mode = 3
@@ -80,6 +96,7 @@ focus_neighbor_left = NodePath("../NoteBlockCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../LiveSFXCard")
 game_name = "Audience Control"
+change_scene_request = SubResource("Resource_en5ip")
 
 [node name="LiveSFXCard" parent="CardContainer" unique_id=987252293 instance=ExtResource("2_y2dae")]
 layout_mode = 2
@@ -87,6 +104,7 @@ focus_neighbor_left = NodePath("../ChatControlCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../NoteBlockCard")
 game_name = "Live SFX"
+change_scene_request = SubResource("Resource_iop10")
 
 [node name="NoteBlockCard" parent="CardContainer" unique_id=930951584 instance=ExtResource("2_y2dae")]
 layout_mode = 2
@@ -94,3 +112,4 @@ focus_neighbor_left = NodePath("../LiveSFXCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../ChatControlCard")
 game_name = "Noteblocks"
+change_scene_request = SubResource("Resource_xttew")

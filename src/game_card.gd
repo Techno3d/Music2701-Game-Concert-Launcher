@@ -7,6 +7,7 @@ extends PanelContainer
 @onready var game_texture: TextureRect = $Card/MarginContainer/VBoxContainer/TextureRect
 @export var game_name: String = "Game Name"
 @export var texture: Texture2D
+@export var change_scene_request: SetCurrentProgramSceneObs
 
 signal collected()
 signal uncollected()
@@ -24,14 +25,13 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if has_focus():
 		if Input.is_action_just_released_by_event("ui_accept", event):
-			collected.emit()
-			# TODO: This command is a placeholder
-			ObsWebsocket.send_command("SetCurrentProgramScene", {
-				"sceneName": "Scene"
-			})
-			await get_tree().create_timer(2).timeout
-			collected_hover.show()
+			collect()
 		elif event is InputEventKey and (event as InputEventKey).keycode == KEY_R:
 			uncollected.emit()
 			collected_hover.hide()
 		
+func collect():
+	collected.emit()
+	change_scene_request.send_request()
+	await get_tree().create_timer(2).timeout
+	collected_hover.show()

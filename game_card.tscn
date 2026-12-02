@@ -90,6 +90,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_7svuk")
+expand_mode = 1
 
 [node name="ColorRect" type="ColorRect" parent="Card/MarginContainer/VBoxContainer" unique_id=2021044014]
 layout_mode = 2

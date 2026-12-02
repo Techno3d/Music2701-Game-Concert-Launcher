@@ -6,6 +6,11 @@
 [ext_resource type="Script" uid="uid://djpr04rc42dpa" path="res://src/move_selector.gd" id="3_pl5vu"]
 [ext_resource type="Texture2D" uid="uid://nw4anjsr5l3g" path="res://resources/rounded-square-arrow-indicator-right-svgrepo-com.svg" id="4_sqkg4"]
 [ext_resource type="PackedScene" uid="uid://cdqclr02c7nq8" path="res://interactive_games.tscn" id="4_vfsr3"]
+[ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="5_vfsr3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7svuk"]
+font = ExtResource("5_vfsr3")
+font_size = 60
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7svuk"]
 draw_center = false
@@ -14,6 +19,67 @@ border_width_top = 8
 border_width_right = 8
 border_width_bottom = 8
 border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_vfsr3"]
+resource_name = "Arrow Suggest"
+length = 2.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/RightArrow:offset_transform_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, -2, 0.5),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-10, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/LeftArrow:offset_transform_position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, -2, 0.5),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(10, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_n7q7y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/RightArrow:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/LeftArrow:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b0sqd"]
+_data = {
+&"Arrow Suggest": SubResource("Animation_vfsr3"),
+&"RESET": SubResource("Animation_n7q7y")
+}
 
 [node name="selector" type="Control" unique_id=790070768]
 layout_mode = 3
@@ -33,6 +99,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.36402223, 0.65093255, 0.9362907, 1)
+
+[node name="Label" type="Label" parent="." unique_id=988076825]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Begin Adventure"
+label_settings = SubResource("LabelSettings_7svuk")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1956616292]
 
@@ -59,24 +141,56 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="RightArrow" type="TextureRect" parent="CanvasLayer/MoveSelector/MarginContainer" unique_id=514843584]
+[node name="RightArrow" type="Control" parent="CanvasLayer/MoveSelector/MarginContainer" unique_id=1280161160]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+offset_transform_enabled = true
+
+[node name="RightArrow" type="TextureRect" parent="CanvasLayer/MoveSelector/MarginContainer/RightArrow" unique_id=514843584]
 modulate = Color(1, 1, 1, 0.5803922)
 custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -25.0
+offset_bottom = 25.0
+grow_horizontal = 0
+grow_vertical = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 texture = ExtResource("4_sqkg4")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="LeftArrow" type="TextureRect" parent="CanvasLayer/MoveSelector/MarginContainer" unique_id=325112585]
-visible = false
+[node name="LeftArrow" type="Control" parent="CanvasLayer/MoveSelector/MarginContainer" unique_id=1772490968]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+offset_transform_enabled = true
+
+[node name="LeftArrow" type="TextureRect" parent="CanvasLayer/MoveSelector/MarginContainer/LeftArrow" unique_id=325112585]
 modulate = Color(1, 1, 1, 0.5803922)
 custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -25.0
+offset_right = 50.0
+offset_bottom = 25.0
+grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 texture = ExtResource("4_sqkg4")
 expand_mode = 1
 stretch_mode = 4
 flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/MoveSelector" unique_id=809470930]
+libraries/ = SubResource("AnimationLibrary_b0sqd")
+autoplay = &"Arrow Suggest"

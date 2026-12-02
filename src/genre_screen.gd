@@ -28,8 +28,8 @@ func _ready() -> void:
 					collected_lbl.text = "(%d/%d)" % [num_collected, cards_collected.size()]
 				cards_collected[idx] = true
 				if is_all_collected():
-					all_collected.emit()
 					all_cards_collected = true
+					all_collected.emit()
 			)
 			(node as GameCard).uncollected.connect(func():
 				if cards_collected[idx] == true:

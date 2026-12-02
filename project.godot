@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 ObsWebsocket="*uid://dcoxh5p21j4hi"
+SignalBus="*uid://btxq8p60pqfpk"
 
 [display]
 
