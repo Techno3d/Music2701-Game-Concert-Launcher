@@ -4,10 +4,11 @@ extends Control
 @onready var move_selector: MoveSelector = $CanvasLayer/MoveSelector
 var selector_list: Array[GenreScreen] = []
 
-@onready var timer_label_container: PanelContainer = $CanvasLayer/MarginContainer/PanelContainer
-@onready var timer_label: Label = $CanvasLayer/MarginContainer/PanelContainer/TimerLabel
+@onready var voting_layer: CanvasLayer = $VotingLayer
+@onready var timer_label: Label = $VotingLayer/MarginContainer/PanelContainer/TimerLabel
 @onready var timer: Timer = $VotingTimer
-@onready var label_update_timer: Timer = $CanvasLayer/MarginContainer/TimerLabelUpdate
+@onready var label_update_timer: Timer = $VotingLayer/MarginContainer/TimerLabelUpdate
+@onready var vote_shade: PanelContainer = $VotingLayer/VoteTimeShade
 
 func _ready() -> void:
 	var selector_size = selector_categories.size()
@@ -24,9 +25,9 @@ func _ready() -> void:
 	label_update_timer.timeout.connect(func():
 		timer_label.text = "Time left to vote: %d" % [roundi(timer.time_left)]
 		BackendServer.poll_status()
-		BackendServer.data.connect(SignalBus.updated_percentages.emit)
 	)
-	timer_label_container.hide()
+	BackendServer.data.connect(SignalBus.updated_percentages.emit)
+	voting_layer.hide()
 	
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_released_by_event("start_voting", event):
@@ -48,16 +49,20 @@ func _input(event: InputEvent) -> void:
 
 func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]):
 	grab_focus()
+	voting_layer.show()
+	vote_shade.show()
+	await get_tree().create_timer(10).timeout
+	vote_shade.hide()
+	timer.start()
 	var card_names: Array = cards.map(func(x: GameCard): return x.game_name)
 	var cards_to_be_collected_names: Array = cards_to_be_collected.map(func(x: GameCard): return x.game_name)
 	BackendServer.send_voting_start(card_names, cards_to_be_collected_names)
-	timer.start()
-	timer_label_container.show()
 	label_update_timer.start()
 	SignalBus.vote_started.emit()
 	timer.timeout.connect(func():
 		label_update_timer.stop()
-		timer_label_container.hide()
+		voting_layer.hide()
+		timer_label.text = "Time Left To Vote: 30"
 		SignalBus.vote_ended.emit()
 		BackendServer.get_result()
 		BackendServer.data.connect(func(data):
