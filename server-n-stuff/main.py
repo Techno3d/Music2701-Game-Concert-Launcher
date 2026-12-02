@@ -41,9 +41,9 @@ def process_websocket_commands(data,server):
 
     match command:
         case "start voting":
-            group_elements = jsoned_msg[group_elements]
+            group_elements = jsoned_msg["group_elements"]
             group_elements = [1,2,3]
-            candidates = jsoned_msg[candidates]
+            candidates = jsoned_msg["candidates"]
 
             server.all_group_options = group_elements
             server.disabled_options = [ge for ge in group_elements if ge not in candidates]
@@ -55,16 +55,17 @@ def process_websocket_commands(data,server):
             server.broadcast_state()
         case "get result":
             server.voting_session = False
-            message = server.votes.most_common(1)
+            message = {item[0]:item[1] for item in zip(server.votes.most_common(1))}
 
             server.broadcast_state()
             print("Getting result")
         case "get status":
-            message = server.votes.most_common()
+            message = {item[0]:item[1] for item in zip(server.votes.most_common())}
 
             print("Getting status")
         case _ :
             print(f" unknown command: {command}")
+        
 
 
 
@@ -100,9 +101,7 @@ def main():
     run_websocket_connection(server)
 
     # while True:
-    #     sleep(1)
-    #     print("in here")
-    #     asyncio.run(api.client_queues.broadcast("hello"))
+    #     pass
 
 
 

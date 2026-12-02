@@ -30,9 +30,13 @@ func _ready() -> void:
 			voting_label.show()
 	)
 	SignalBus.vote_ended.connect(voting_label.hide)
-	SignalBus.updated_percentages.connect(func(percentages: Dictionary):
-		if percentages.has(game_name):
-			voting_label.text = "%d%%" % [percentages[game_name]]
+	SignalBus.updated_percentages.connect(func(percentages: String):
+		var thing = JSON.parse_string(percentages)
+		if thing == null:
+			return
+		var percentages_dict: Dictionary = thing
+		if percentages_dict.has(game_name):
+			voting_label.text = "%d%%" % [percentages_dict[game_name]]
 	)
 
 func _unhandled_input(event: InputEvent) -> void:

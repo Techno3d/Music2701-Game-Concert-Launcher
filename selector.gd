@@ -51,7 +51,7 @@ func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]
 	grab_focus()
 	voting_layer.show()
 	vote_shade.show()
-	await get_tree().create_timer(10).timeout
+	await get_tree().create_timer(2).timeout
 	vote_shade.hide()
 	timer.start()
 	var card_names: Array = cards.map(func(x: GameCard): return x.game_name)

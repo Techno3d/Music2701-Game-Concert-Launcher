@@ -10,8 +10,8 @@ signal error()
 
 var stream: StreamPeerTCP = StreamPeerTCP.new()
 var status := 0
-@export var host: String = "localhost"
-@export var port: int = 5000
+@export var host: String = "127.0.0.1"
+@export var port: int = 8071
 
 func _ready() -> void:
     status = stream.get_status()
@@ -27,34 +27,37 @@ func _process(_delta: float) -> void:
     stream.poll()
     if status != stream.get_status():
         status = stream.get_status()
-    match status:
-        stream.STATUS_NONE:
-            print("Disconnected from host.")
-            disconnected.emit()
-        stream.STATUS_CONNECTING:
-            # print("Connecting to host.")
-            pass
-        stream.STATUS_CONNECTED:
-            print("Connected to host.")
-            connected.emit()
-        stream.STATUS_ERROR:
-            print("Error with socket stream.")
-            error.emit()
+        match status:
+            stream.STATUS_NONE:
+                print("Disconnected from host.")
+                disconnected.emit()
+            stream.STATUS_CONNECTING:
+                print("Connecting to host.")
+                pass
+            stream.STATUS_CONNECTED:
+                print("Connected to host.")
+                print(stream.get_connected_host(), stream.get_connected_port())
+                connected.emit()
+            stream.STATUS_ERROR:
+                print("Error with socket stream.")
+                error.emit()
     if status == stream.STATUS_CONNECTED:
         var available_bytes: int = stream.get_available_bytes()
         if available_bytes > 0:
             print("available bytes: ", available_bytes)
-        var curr_data: Array = stream.get_partial_data(available_bytes)
-        if curr_data[0] != OK:
-            print("Error getting data from stream: ", curr_data[0])
-            error.emit()
-        else:
-            data.emit((curr_data[1] as PackedByteArray).get_string_from_ascii())
+            var curr_data: Array = stream.get_partial_data(available_bytes)
+            if curr_data[0] != OK:
+                print("Error getting data from stream: ", curr_data[0])
+                error.emit()
+            else:
+                var thing := (curr_data[1] as PackedByteArray).get_string_from_utf8()
+                print(thing)
+                data.emit(thing)
 
 func _send(request_data: String) -> bool:
     if status != StreamPeerTCP.STATUS_CONNECTED:
         return false
-    if stream.put_data(request_data.to_ascii_buffer()) != OK:
+    if stream.put_data(request_data.to_utf8_buffer()) != OK:
         return false
     return true
 
@@ -62,12 +65,13 @@ func _send(request_data: String) -> bool:
 
 # start a vote with certain candidates
 func send_voting_start(group_elems: Array, candidates: Array):
-    var request = JSON.stringify({"command": "start voting", "group_elems": group_elems, "candidates": candidates})
+    var request = JSON.stringify({"command": "start voting", "group_elements": group_elems, "candidates": candidates})
     if !_send(request):
         print("failed to send voting start")
 
 # poll status
 func poll_status():
+    print("am i doing")
     var request = JSON.stringify({"command": "get status"})
     if !_send(request):
         print("failed to send get result")

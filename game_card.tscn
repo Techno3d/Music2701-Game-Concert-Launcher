@@ -52,7 +52,7 @@ font_size = 25
 font_size = 20
 
 [node name="GameCard" type="PanelContainer" unique_id=1078940829]
-custom_minimum_size = Vector2(230, 175)
+custom_minimum_size = Vector2(260, 175)
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 234.0

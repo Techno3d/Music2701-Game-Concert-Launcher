@@ -21,7 +21,7 @@ metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
 [sub_resource type="Resource" id="Resource_iop10"]
 script = ExtResource("3_y2dae")
-scene_name = "Live SFX"
+scene_name = "FluTennis"
 metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
 [sub_resource type="Resource" id="Resource_xttew"]
@@ -37,7 +37,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_xji6g")
-start_card = NodePath("CardContainer/LiveSFXCard")
+start_card = NodePath("CardContainer/Fluetennis")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=267128203]
 layout_mode = 1
@@ -97,21 +97,21 @@ theme_override_constants/separation = 150
 layout_mode = 2
 focus_neighbor_left = NodePath("../NoteBlockCard")
 focus_neighbor_top = NodePath("../..")
-focus_neighbor_right = NodePath("../LiveSFXCard")
+focus_neighbor_right = NodePath("../Fluetennis")
 game_name = "Audience Control"
 change_scene_request = SubResource("Resource_en5ip")
 
-[node name="LiveSFXCard" parent="CardContainer" unique_id=987252293 instance=ExtResource("2_y2dae")]
+[node name="Fluetennis" parent="CardContainer" unique_id=987252293 instance=ExtResource("2_y2dae")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../ChatControlCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../NoteBlockCard")
-game_name = "Live SFX"
+game_name = "Flutennis"
 change_scene_request = SubResource("Resource_iop10")
 
 [node name="NoteBlockCard" parent="CardContainer" unique_id=930951584 instance=ExtResource("2_y2dae")]
 layout_mode = 2
-focus_neighbor_left = NodePath("../LiveSFXCard")
+focus_neighbor_left = NodePath("../Fluetennis")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../ChatControlCard")
 game_name = "Noteblocks"

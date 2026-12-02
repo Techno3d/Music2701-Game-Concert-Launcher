@@ -16,14 +16,14 @@ font = ExtResource("2_j01if")
 font_size = 18
 font_color = Color(0.87, 0.87, 0.87, 0.827451)
 
+[sub_resource type="Resource" id="Resource_5qtyt"]
+script = ExtResource("3_jwy2o")
+scene_name = "RhythmBuilder"
+metadata/_custom_type_script = "uid://berbse0c5vpgv"
+
 [sub_resource type="Resource" id="Resource_7svuk"]
 script = ExtResource("3_jwy2o")
 scene_name = "Rhythm Remix"
-metadata/_custom_type_script = "uid://berbse0c5vpgv"
-
-[sub_resource type="Resource" id="Resource_5qtyt"]
-script = ExtResource("3_jwy2o")
-scene_name = "Geometry Dash Advanced"
 metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
 [sub_resource type="Resource" id="Resource_thpgf"]
@@ -88,6 +88,26 @@ text = "(0/4)"
 label_settings = SubResource("LabelSettings_5qtyt")
 vertical_alignment = 2
 
+[node name="RhythmBuilder" parent="." unique_id=1078940829 instance=ExtResource("1_afa4q")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -60.0
+offset_right = 130.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../CardContainer/RhythmRemix")
+focus_neighbor_top = NodePath("..")
+focus_neighbor_right = NodePath("../CardContainer/RhythmRemix")
+focus_neighbor_bottom = NodePath("../CardContainer/SekaiCard")
+game_name = "Rhythm Builder"
+change_scene_request = SubResource("Resource_5qtyt")
+
 [node name="CardContainer" type="GridContainer" parent="." unique_id=1323052981]
 layout_mode = 1
 anchors_preset = 8
@@ -95,14 +115,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -330.0
-offset_top = -192.0
-offset_right = 330.0
-offset_bottom = 258.0
+offset_left = -410.0
+offset_top = -248.0
+offset_right = 410.0
+offset_bottom = 282.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/h_separation = 250
-theme_override_constants/v_separation = 150
+theme_override_constants/h_separation = 320
+theme_override_constants/v_separation = 180
 columns = 2
 
 [node name="RhythmRemix" parent="CardContainer" unique_id=488997937 instance=ExtResource("1_afa4q")]
@@ -134,7 +154,7 @@ focus_neighbor_bottom = NodePath("../RhythmRemix")
 game_name = "Guitar Game"
 change_scene_request = SubResource("Resource_thpgf")
 
-[node name="SekaiCard" parent="CardContainer" unique_id=1078940829 instance=ExtResource("1_afa4q")]
+[node name="SekaiCard" parent="CardContainer" unique_id=487883578 instance=ExtResource("1_afa4q")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../GuitarCtrlCard")
 focus_neighbor_top = NodePath("../GDGBACard")
