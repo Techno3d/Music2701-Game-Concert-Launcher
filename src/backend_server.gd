@@ -1,0 +1,78 @@
+# Heavily inspired by: https://www.bytesnsprites.com/posts/2021/creating-a-tcp-client-in-godot/
+# Thank you Thomas Langford
+
+extends Node
+
+signal connected()
+signal data(curr_data: String)
+signal disconnected()
+signal error()
+
+var stream: StreamPeerTCP = StreamPeerTCP.new()
+var status := 0
+@export var host: String
+@export var port: int
+
+func _ready() -> void:
+    status = stream.get_status()
+    _connect_to_socket()
+
+func _connect_to_socket():
+    var new_status = stream.connect_to_host(host, port)
+    if new_status != OK:
+        print("Error connecting to backend")
+        error.emit()
+
+func _process(_delta: float) -> void:
+    stream.poll()
+    if status != stream.get_status():
+        status = stream.get_status()
+    match status:
+        stream.STATUS_NONE:
+            print("Disconnected from host.")
+            disconnected.emit()
+        stream.STATUS_CONNECTING:
+            print("Connecting to host.")
+        stream.STATUS_CONNECTED:
+            print("Connected to host.")
+            connected.emit()
+        stream.STATUS_ERROR:
+            print("Error with socket stream.")
+            error.emit()
+    if status == stream.STATUS_CONNECTED:
+        var available_bytes: int = stream.get_available_bytes()
+        if available_bytes > 0:
+            print("available bytes: ", available_bytes)
+        var curr_data: Array = stream.get_partial_data(available_bytes)
+        if curr_data[0] != OK:
+            print("Error getting data from stream: ", curr_data[0])
+            error.emit()
+        else:
+            data.emit((curr_data[1] as PackedByteArray).get_string_from_ascii())
+
+func _send(request_data: String) -> bool:
+    if status != StreamPeerTCP.STATUS_CONNECTED:
+        return false
+    if stream.put_data(request_data.to_ascii_buffer()) != OK:
+        return false
+    return true
+
+# Public methods
+
+# start a vote with certain candidates
+func send_voting_start(group_elems: Array[String], candidates: Array[String]):
+    var request = JSON.stringify({"command": "start voting", "group_elems": group_elems, "candidates": candidates})
+    if !_send(request):
+        print("failed to send voting start")
+
+# poll status
+func poll_status():
+    var request = JSON.stringify({"command": "get status"})
+    if !_send(request):
+        print("failed to send get result")
+
+# Will end the vote on server side.
+func get_result():
+    var request = JSON.stringify({"command": "get result"})
+    if !_send(request):
+        print("failed to send get result")
