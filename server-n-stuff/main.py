@@ -55,16 +55,17 @@ def process_websocket_commands(data,server):
             server.broadcast_state()
         case "get result":
             server.voting_session = False
-            message = {item[0]:item[1] for item in zip(server.votes.most_common(1))}
+            message = json.dumps({item[0]:item[1] for item in server.votes.most_common()})
 
             server.broadcast_state()
             print("Getting result")
         case "get status":
-            message = {item[0]:item[1] for item in zip(server.votes.most_common())}
+            message = json.dumps({item[0]:item[1] for item in server.votes.most_common()})
 
             print("Getting status")
         case _ :
             print(f" unknown command: {command}")
+    return message
         
 
 
@@ -84,9 +85,11 @@ def run_websocket_connection(server):
                     result = process_websocket_commands(data,server)
 
                     if result:
-                        conn.send(result)
+                        print(result)
+                        conn.send(result.encode())
                     else:
-                        conn.send(b"Confirmed")
+                        pass
+                        # conn.send(b"Confirmed")
 
                 except Exception as e:
                     print(f"issue with message: {bytes.decode(data)}\nException: {e}")
