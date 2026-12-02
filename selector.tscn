@@ -241,10 +241,6 @@ flip_h = true
 libraries/ = SubResource("AnimationLibrary_b0sqd")
 autoplay = &"Arrow Suggest"
 
-[node name="VotingTimer" type="Timer" parent="." unique_id=328164237]
-wait_time = 30.0
-one_shot = true
-
 [node name="VotingLayer" type="CanvasLayer" parent="." unique_id=288910520]
 
 [node name="MarginContainer" type="MarginContainer" parent="VotingLayer" unique_id=2099092513]

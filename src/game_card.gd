@@ -31,6 +31,7 @@ func _ready() -> void:
 	)
 	SignalBus.vote_ended.connect(voting_label.hide)
 	SignalBus.updated_percentages.connect(func(percentages: String):
+		print(percentages)
 		var thing = JSON.parse_string(percentages)
 		if thing == null:
 			return

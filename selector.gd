@@ -6,9 +6,10 @@ var selector_list: Array[GenreScreen] = []
 
 @onready var voting_layer: CanvasLayer = $VotingLayer
 @onready var timer_label: Label = $VotingLayer/MarginContainer/PanelContainer/TimerLabel
-@onready var timer: Timer = $VotingTimer
 @onready var label_update_timer: Timer = $VotingLayer/MarginContainer/TimerLabelUpdate
 @onready var vote_shade: PanelContainer = $VotingLayer/VoteTimeShade
+var curr_timer: SceneTreeTimer
+var hacky_cards_to_be_collected
 
 func _ready() -> void:
 	var selector_size = selector_categories.size()
@@ -23,7 +24,7 @@ func _ready() -> void:
 	move_selector.setup(selector_list, 0, size.x)
 	move_selector.grab_focus()
 	label_update_timer.timeout.connect(func():
-		timer_label.text = "Time left to vote: %d" % [roundi(timer.time_left)]
+		timer_label.text = "Time left to vote: %d" % [roundi(curr_timer.time_left)]
 		BackendServer.poll_status()
 	)
 	BackendServer.data.connect(SignalBus.updated_percentages.emit)
@@ -48,32 +49,40 @@ func _input(event: InputEvent) -> void:
 			print("everything already selected !")
 
 func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]):
+	if BackendServer.data.is_connected(process_winner):
+		BackendServer.data.disconnect(process_winner)
 	grab_focus()
 	voting_layer.show()
 	vote_shade.show()
 	await get_tree().create_timer(2).timeout
 	vote_shade.hide()
-	timer.start()
+	
+	var timer = get_tree().create_timer(30)
+	curr_timer = timer
 	var card_names: Array = cards.map(func(x: GameCard): return x.game_name)
 	var cards_to_be_collected_names: Array = cards_to_be_collected.map(func(x: GameCard): return x.game_name)
 	BackendServer.send_voting_start(card_names, cards_to_be_collected_names)
 	label_update_timer.start()
 	SignalBus.vote_started.emit()
 	timer.timeout.connect(func():
+		hacky_cards_to_be_collected = cards_to_be_collected
 		label_update_timer.stop()
 		voting_layer.hide()
 		timer_label.text = "Time Left To Vote: 30"
 		SignalBus.vote_ended.emit()
+		await get_tree().create_timer(0.5).timeout
 		BackendServer.get_result()
-		BackendServer.data.connect(func(data):
-			var json_data: Dictionary = JSON.parse_string(data)
-			var names := json_data.keys()
-			names.sort_custom(func(a: String, b: String):
-				return json_data[a] > json_data[b]
-			)
-			var card_idx = cards_to_be_collected.find_custom(func(x: GameCard): return x.game_name == names[0])
-			cards_to_be_collected[card_idx].grab_focus()
-			await get_tree().create_timer(0.5).timeout
-			cards_to_be_collected[card_idx].collect()
-		)
+		BackendServer.data.connect(process_winner)
 	)
+
+func process_winner(data):
+	print("AHHH ", data)
+	var json_data: Dictionary = JSON.parse_string(data)
+	var names := json_data.keys()
+	names.sort_custom(func(a: String, b: String):
+		return json_data[a] > json_data[b]
+	)
+	var card_idx = hacky_cards_to_be_collected.find_custom(func(x: GameCard): return x.game_name == names[0])
+	hacky_cards_to_be_collected[card_idx].grab_focus()
+	await get_tree().create_timer(0.5).timeout
+	hacky_cards_to_be_collected[card_idx].collect()

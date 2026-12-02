@@ -16,24 +16,29 @@ font = ExtResource("2_j01if")
 font_size = 18
 font_color = Color(0.87, 0.87, 0.87, 0.827451)
 
-[sub_resource type="Resource" id="Resource_5qtyt"]
-script = ExtResource("3_jwy2o")
-scene_name = "RhythmBuilder"
-metadata/_custom_type_script = "uid://berbse0c5vpgv"
-
 [sub_resource type="Resource" id="Resource_7svuk"]
 script = ExtResource("3_jwy2o")
 scene_name = "Rhythm Remix"
 metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
+[sub_resource type="Resource" id="Resource_j01if"]
+script = ExtResource("3_jwy2o")
+scene_name = "Geometry Dash"
+metadata/_custom_type_script = "uid://berbse0c5vpgv"
+
 [sub_resource type="Resource" id="Resource_thpgf"]
 script = ExtResource("3_jwy2o")
-scene_name = "Guitar Game"
+scene_name = "Freaky Guitars"
 metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
 [sub_resource type="Resource" id="Resource_stjwn"]
 script = ExtResource("3_jwy2o")
 scene_name = "Project Sekai"
+metadata/_custom_type_script = "uid://berbse0c5vpgv"
+
+[sub_resource type="Resource" id="Resource_5qtyt"]
+script = ExtResource("3_jwy2o")
+scene_name = "RhythmBuilder"
 metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
 [node name="RythymGames" type="Control" unique_id=1227794320 node_paths=PackedStringArray("start_card")]
@@ -88,26 +93,6 @@ text = "(0/4)"
 label_settings = SubResource("LabelSettings_5qtyt")
 vertical_alignment = 2
 
-[node name="RhythmBuilder" parent="." unique_id=1078940829 instance=ExtResource("1_afa4q")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -130.0
-offset_top = -60.0
-offset_right = 130.0
-offset_bottom = 115.0
-grow_horizontal = 2
-grow_vertical = 2
-focus_neighbor_left = NodePath("../CardContainer/RhythmRemix")
-focus_neighbor_top = NodePath("..")
-focus_neighbor_right = NodePath("../CardContainer/RhythmRemix")
-focus_neighbor_bottom = NodePath("../CardContainer/SekaiCard")
-game_name = "Rhythm Builder"
-change_scene_request = SubResource("Resource_5qtyt")
-
 [node name="CardContainer" type="GridContainer" parent="." unique_id=1323052981]
 layout_mode = 1
 anchors_preset = 8
@@ -130,7 +115,7 @@ layout_mode = 2
 focus_neighbor_left = NodePath("../GDGBACard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../GDGBACard")
-focus_neighbor_bottom = NodePath("../GuitarCtrlCard")
+focus_neighbor_bottom = NodePath("../../RhythmBuilder")
 game_name = "Rhythm Remix"
 texture = ExtResource("3_stjwn")
 change_scene_request = SubResource("Resource_7svuk")
@@ -140,25 +125,43 @@ layout_mode = 2
 focus_neighbor_left = NodePath("../RhythmRemix")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../RhythmRemix")
-focus_neighbor_bottom = NodePath("../SekaiCard")
+focus_neighbor_bottom = NodePath("../../RhythmBuilder")
 game_name = "Geometry Dash Advanced"
 texture = ExtResource("5_8ody2")
-change_scene_request = SubResource("Resource_5qtyt")
+change_scene_request = SubResource("Resource_j01if")
 
-[node name="GuitarCtrlCard" parent="CardContainer" unique_id=1730848848 instance=ExtResource("1_afa4q")]
+[node name="FreakyGuitars" parent="CardContainer" unique_id=1730848848 instance=ExtResource("1_afa4q")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../SekaiCard")
-focus_neighbor_top = NodePath("../RhythmRemix")
+focus_neighbor_top = NodePath("../../RhythmBuilder")
 focus_neighbor_right = NodePath("../SekaiCard")
 focus_neighbor_bottom = NodePath("../RhythmRemix")
-game_name = "Guitar Game"
+game_name = "Freaky Guitars"
 change_scene_request = SubResource("Resource_thpgf")
 
 [node name="SekaiCard" parent="CardContainer" unique_id=487883578 instance=ExtResource("1_afa4q")]
 layout_mode = 2
-focus_neighbor_left = NodePath("../GuitarCtrlCard")
-focus_neighbor_top = NodePath("../GDGBACard")
-focus_neighbor_right = NodePath("../GuitarCtrlCard")
+focus_neighbor_left = NodePath("../FreakyGuitars")
+focus_neighbor_top = NodePath("../../RhythmBuilder")
+focus_neighbor_right = NodePath("../FreakyGuitars")
 focus_neighbor_bottom = NodePath("../GDGBACard")
 game_name = "Project Sekai"
 change_scene_request = SubResource("Resource_stjwn")
+
+[node name="RhythmBuilder" parent="." unique_id=1078940829 instance=ExtResource("1_afa4q")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -60.0
+offset_right = 130.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_top = NodePath("../CardContainer/RhythmRemix")
+focus_neighbor_bottom = NodePath("../CardContainer/FreakyGuitars")
+game_name = "Rhythm Builder"
+change_scene_request = SubResource("Resource_5qtyt")

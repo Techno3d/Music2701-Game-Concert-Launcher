@@ -19,7 +19,9 @@ func is_all_collected():
 
 func _ready() -> void:
 	start_card.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
-	for node in card_container.get_children():
+	var children = card_container.get_children()
+	children.append_array(get_children())
+	for node in children:
 		if node is GameCard:
 			cards_collected.append(false)
 			cards.append(node)
