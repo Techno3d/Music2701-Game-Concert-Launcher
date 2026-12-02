@@ -10,8 +10,8 @@ signal error()
 
 var stream: StreamPeerTCP = StreamPeerTCP.new()
 var status := 0
-@export var host: String
-@export var port: int
+@export var host: String = "localhost"
+@export var port: int = 5000
 
 func _ready() -> void:
     status = stream.get_status()
@@ -32,7 +32,8 @@ func _process(_delta: float) -> void:
             print("Disconnected from host.")
             disconnected.emit()
         stream.STATUS_CONNECTING:
-            print("Connecting to host.")
+            # print("Connecting to host.")
+            pass
         stream.STATUS_CONNECTED:
             print("Connected to host.")
             connected.emit()
@@ -60,7 +61,7 @@ func _send(request_data: String) -> bool:
 # Public methods
 
 # start a vote with certain candidates
-func send_voting_start(group_elems: Array[String], candidates: Array[String]):
+func send_voting_start(group_elems: Array, candidates: Array):
     var request = JSON.stringify({"command": "start voting", "group_elems": group_elems, "candidates": candidates})
     if !_send(request):
         print("failed to send voting start")

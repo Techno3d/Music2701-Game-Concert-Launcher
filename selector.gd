@@ -2,10 +2,15 @@ extends Control
 
 @export var selector_categories: Array[PackedScene]
 @onready var move_selector: MoveSelector = $CanvasLayer/MoveSelector
+var selector_list: Array[GenreScreen] = []
+
+@onready var timer_label_container: PanelContainer = $CanvasLayer/MarginContainer/PanelContainer
+@onready var timer_label: Label = $CanvasLayer/MarginContainer/PanelContainer/TimerLabel
+@onready var timer: Timer = $VotingTimer
+@onready var label_update_timer: Timer = $CanvasLayer/MarginContainer/TimerLabelUpdate
 
 func _ready() -> void:
 	var selector_size = selector_categories.size()
-	var selector_list: Array[GenreScreen] = []
 	# selector_list.append(self)
 	for i in range(selector_size):
 		var selector: GenreScreen = selector_categories.get(i).instantiate()
@@ -16,4 +21,54 @@ func _ready() -> void:
 		add_child(selector)
 	move_selector.setup(selector_list, 0, size.x)
 	move_selector.grab_focus()
+	label_update_timer.timeout.connect(func():
+		timer_label.text = "Time left to vote: %d" % [roundi(timer.time_left)]
+		BackendServer.poll_status()
+		BackendServer.data.connect(SignalBus.updated_percentages.emit)
+	)
+	timer_label_container.hide()
 	
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_released_by_event("start_voting", event):
+		print("we voting")
+		var cards_to_be_collected: Array[GameCard] = []
+		var cards_collected := selector_list[move_selector.current_idx-1].cards_collected
+		var cards := selector_list[move_selector.current_idx-1].cards
+		for i in range(0, cards_collected.size()):
+			if !cards_collected[i]:
+				cards_to_be_collected.append(cards[i])
+		if(cards_to_be_collected.size() > 1):
+			start_voting(cards, cards_to_be_collected)
+		elif(cards_to_be_collected.size() == 1):
+			cards_to_be_collected[0].grab_focus()
+			await get_tree().create_timer(0.5).timeout
+			cards_to_be_collected[0].collect()
+		else:
+			print("everything already selected !")
+
+func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]):
+	grab_focus()
+	var card_names: Array = cards.map(func(x: GameCard): return x.game_name)
+	var cards_to_be_collected_names: Array = cards_to_be_collected.map(func(x: GameCard): return x.game_name)
+	BackendServer.send_voting_start(card_names, cards_to_be_collected_names)
+	timer.start()
+	timer_label_container.show()
+	label_update_timer.start()
+	SignalBus.vote_started.emit()
+	timer.timeout.connect(func():
+		label_update_timer.stop()
+		timer_label_container.hide()
+		SignalBus.vote_ended.emit()
+		BackendServer.get_result()
+		BackendServer.data.connect(func(data):
+			var json_data: Dictionary = JSON.parse_string(data)
+			var names := json_data.keys()
+			names.sort_custom(func(a: String, b: String):
+				return json_data[a] > json_data[b]
+			)
+			var card_idx = cards_to_be_collected.find_custom(func(x: GameCard): return x.game_name == names[0])
+			cards_to_be_collected[card_idx].grab_focus()
+			await get_tree().create_timer(0.5).timeout
+			cards_to_be_collected[card_idx].collect()
+		)
+	)

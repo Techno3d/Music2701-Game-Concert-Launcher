@@ -5,6 +5,7 @@ extends Control
 @onready var collected_lbl: Label = $MarginContainer/HBoxContainer/Collected
 @onready var card_container: Control = $CardContainer
 var cards_collected: Array[bool]
+var cards: Array[GameCard]
 var num_collected := 0
 var all_cards_collected := false
 
@@ -21,6 +22,7 @@ func _ready() -> void:
 	for node in card_container.get_children():
 		if node is GameCard:
 			cards_collected.append(false)
+			cards.append(node)
 			var idx = cards_collected.size() - 1
 			(node as GameCard).collected.connect(func():
 				if cards_collected[idx] == false:

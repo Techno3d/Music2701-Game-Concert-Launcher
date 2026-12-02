@@ -81,6 +81,23 @@ _data = {
 &"RESET": SubResource("Animation_n7q7y")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5qtyt"]
+bg_color = Color(0.243, 0.2511, 0.27, 1)
+skew = Vector2(1.1, 0)
+border_width_left = 8
+border_width_top = 5
+border_width_right = 8
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+expand_margin_left = 18.0
+expand_margin_top = 15.0
+expand_margin_right = 18.0
+expand_margin_bottom = 15.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_5qtyt"]
+font = ExtResource("5_vfsr3")
+font_size = 25
+
 [node name="selector" type="Control" unique_id=790070768]
 layout_mode = 3
 anchors_preset = 15
@@ -88,6 +105,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 1
 script = ExtResource("1_2m6kw")
 selector_categories = Array[PackedScene]([ExtResource("2_f82ba"), ExtResource("4_vfsr3"), ExtResource("3_d7ste")])
 
@@ -194,3 +212,30 @@ flip_h = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/MoveSelector" unique_id=809470930]
 libraries/ = SubResource("AnimationLibrary_b0sqd")
 autoplay = &"Arrow Suggest"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=2099092513]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 50
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer" unique_id=1620599568]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5qtyt")
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer/MarginContainer/PanelContainer" unique_id=114578506]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Time Left To Vote: 30"
+label_settings = SubResource("LabelSettings_5qtyt")
+
+[node name="TimerLabelUpdate" type="Timer" parent="CanvasLayer/MarginContainer" unique_id=1467031526]
+
+[node name="VotingTimer" type="Timer" parent="." unique_id=328164237]
+wait_time = 30.0
+one_shot = true

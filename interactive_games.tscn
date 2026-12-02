@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://cdqclr02c7nq8"]
 
 [ext_resource type="Script" uid="uid://xdofyp87sqac" path="res://src/genre_screen.gd" id="1_xji6g"]
+[ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_m02ra"]
 [ext_resource type="PackedScene" uid="uid://de4xfx5x8tjo3" path="res://game_card.tscn" id="2_y2dae"]
 [ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="3_y2dae"]
+[ext_resource type="Texture2D" uid="uid://3tpgstyv08fx" path="res://resources/Noteblocks.png" id="4_xttew"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0ex7h"]
+font = ExtResource("2_m02ra")
 font_size = 25
 
 [sub_resource type="LabelSettings" id="LabelSettings_xji6g"]
@@ -112,4 +115,5 @@ focus_neighbor_left = NodePath("../LiveSFXCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../ChatControlCard")
 game_name = "Noteblocks"
+texture = ExtResource("4_xttew")
 change_scene_request = SubResource("Resource_xttew")

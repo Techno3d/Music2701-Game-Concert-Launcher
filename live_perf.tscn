@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://xdofyp87sqac" path="res://src/genre_screen.gd" id="1_0ex7h"]
 [ext_resource type="PackedScene" uid="uid://de4xfx5x8tjo3" path="res://game_card.tscn" id="1_pu7dv"]
+[ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_4cw5t"]
 [ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="3_2fdmf"]
 [ext_resource type="Texture2D" uid="uid://1sn8ga6y5mxh" path="res://resources/RooftopSmash.png" id="3_sxgm5"]
 [ext_resource type="Texture2D" uid="uid://djvkcvjuhiypo" path="res://resources/JRPGMedley.png" id="4_en5ip"]
 [ext_resource type="Texture2D" uid="uid://b6ul53egcytig" path="res://resources/ZeldaAcapella.png" id="4_iop10"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0ex7h"]
+font = ExtResource("2_4cw5t")
 font_size = 25
 
 [sub_resource type="LabelSettings" id="LabelSettings_2fdmf"]

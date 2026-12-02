@@ -5,9 +5,11 @@ extends PanelContainer
 @onready var collected_hover: Panel = $CollectedHover
 @onready var name_lbl: Label = $Card/MarginContainer/VBoxContainer/ColorRect/GameNameLabel
 @onready var game_texture: TextureRect = $Card/MarginContainer/VBoxContainer/TextureRect
+@onready var voting_label: Label = $VotingLabel/Label
 @export var game_name: String = "Game Name"
 @export var texture: Texture2D
 @export var change_scene_request: SetCurrentProgramSceneObs
+var is_collected := false
 
 signal collected()
 signal uncollected()
@@ -21,6 +23,17 @@ func _ready() -> void:
 	focus_exited.connect(hover.hide)
 	mouse_entered.connect(grab_focus)
 	mouse_exited.connect(release_focus)
+	voting_label.hide()
+	SignalBus.vote_started.connect(func():
+		if !is_collected:
+			voting_label.text = "0%"
+			voting_label.show()
+	)
+	SignalBus.vote_ended.connect(voting_label.hide)
+	SignalBus.updated_percentages.connect(func(percentages: Dictionary):
+		if percentages.has(game_name):
+			voting_label.text = "%d%%" % [percentages[game_name]]
+	)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if has_focus():
@@ -31,7 +44,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			collected_hover.hide()
 		
 func collect():
-	collected.emit()
+	is_collected = true
 	change_scene_request.send_request()
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(1).timeout
+	collected.emit()
 	collected_hover.show()
