@@ -10,6 +10,7 @@ var selector_list: Array[GenreScreen] = []
 @onready var vote_shade: PanelContainer = $VotingLayer/VoteTimeShade
 var curr_timer: SceneTreeTimer
 var hacky_cards_to_be_collected
+var is_voting := false
 
 func _ready() -> void:
 	var selector_size = selector_categories.size()
@@ -28,6 +29,7 @@ func _ready() -> void:
 		BackendServer.poll_status()
 	)
 	BackendServer.data.connect(SignalBus.updated_percentages.emit)
+	BackendServer.data.connect(vote_grab_most)
 	voting_layer.hide()
 	
 func _input(event: InputEvent) -> void:
@@ -48,7 +50,19 @@ func _input(event: InputEvent) -> void:
 		else:
 			print("everything already selected !")
 
+func vote_grab_most(data):
+	if is_voting:
+		var json_data: Dictionary = JSON.parse_string(data)
+		var names := json_data.keys()
+		names.sort_custom(func(a: String, b: String):
+			return json_data[a] > json_data[b]
+		)
+		var card_idx = hacky_cards_to_be_collected.find_custom(func(x: GameCard): return x.game_name == names[0])
+		hacky_cards_to_be_collected[card_idx].grab_focus()
+
+
 func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]):
+	is_voting = true
 	if BackendServer.data.is_connected(process_winner):
 		BackendServer.data.disconnect(process_winner)
 	grab_focus()
@@ -57,6 +71,7 @@ func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]
 	await get_tree().create_timer(2).timeout
 	vote_shade.hide()
 	
+	hacky_cards_to_be_collected = cards_to_be_collected
 	var timer = get_tree().create_timer(30)
 	curr_timer = timer
 	var card_names: Array = cards.map(func(x: GameCard): return x.game_name)
@@ -65,7 +80,7 @@ func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]
 	label_update_timer.start()
 	SignalBus.vote_started.emit()
 	timer.timeout.connect(func():
-		hacky_cards_to_be_collected = cards_to_be_collected
+		is_voting = false
 		label_update_timer.stop()
 		voting_layer.hide()
 		timer_label.text = "Time Left To Vote: 30"
