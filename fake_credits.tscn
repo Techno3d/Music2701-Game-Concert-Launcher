@@ -1819,3 +1819,4 @@ wait_time = 21.0
 one_shot = true
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=245473642]
+volume_db = -10.0

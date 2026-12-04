@@ -342,4 +342,5 @@ horizontal_alignment = 1
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1561793296]
 stream = ExtResource("11_qpyce")
+volume_db = -10.0
 autoplay = true

@@ -4093,7 +4093,7 @@ modulate = Color(0.99999994, 0.20000768, 0.19356436, 1)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0, 0)
-text = "Mathew"
+text = "Matthew"
 label_settings = SubResource("LabelSettings_c1t8d")
 
 [node name="GuitarsAnim" type="AnimationPlayer" parent="ColorRect/FreakyGuitars" unique_id=382790772]
@@ -4162,7 +4162,7 @@ modulate = Color(0.37216666, 0.77, 0, 1)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0, 0)
-text = "Need To Find Out"
+text = "Felix"
 label_settings = SubResource("LabelSettings_thpgf")
 
 [node name="BuilderAnim" type="AnimationPlayer" parent="ColorRect/RhythmBuilder" unique_id=1900062138]
@@ -4636,3 +4636,4 @@ libraries/ = SubResource("AnimationLibrary_r4875")
 autoplay = &"Credits"
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=245473642]
+volume_db = -10.0
