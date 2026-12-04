@@ -11,6 +11,6 @@ func _ready() -> void:
 	)
 
 func _input(event: InputEvent) -> void:
-	if !is_started and event is InputEventKey or event is InputEventJoypadButton:
+	if !is_started and Input.is_action_just_released_by_event("move_next", event):
 		anim_player.play("intro")
 		is_started = true

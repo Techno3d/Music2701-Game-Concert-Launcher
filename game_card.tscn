@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cd76j1c4mqwsc" path="res://src/game_card.gd" id="1_36st2"]
 [ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_s1pcp"]
+[ext_resource type="AudioStream" uid="uid://c35ehrpi6a552" path="res://resources/select.mp3" id="3_duseb"]
+[ext_resource type="AudioStream" uid="uid://2vsbipxcxbha" path="res://resources/click_002.ogg" id="4_mt0ko"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7svuk"]
 bg_color = Color(1, 1, 1, 0)
@@ -139,3 +141,9 @@ size_flags_horizontal = 8
 text = "0%"
 label_settings = SubResource("LabelSettings_36st2")
 horizontal_alignment = 1
+
+[node name="SelectSFX" type="AudioStreamPlayer" parent="." unique_id=1614878864]
+stream = ExtResource("3_duseb")
+
+[node name="HoverSFX" type="AudioStreamPlayer" parent="." unique_id=146131255]
+stream = ExtResource("4_mt0ko")

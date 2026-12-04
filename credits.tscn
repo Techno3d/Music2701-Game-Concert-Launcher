@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cdj46su4emhq4"]
 
 [ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_3mii5"]
+[ext_resource type="AudioStream" uid="uid://bof7pavp5ni7l" path="res://resources/green_hill_zone.mp3" id="2_c1t8d"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a2tf5"]
 font = ExtResource("2_3mii5")
@@ -9,6 +10,10 @@ font_size = 40
 [sub_resource type="LabelSettings" id="LabelSettings_5qtyt"]
 font = ExtResource("2_3mii5")
 font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_4av4j"]
+font = ExtResource("2_3mii5")
+font_size = 70
 
 [sub_resource type="LabelSettings" id="LabelSettings_thpgf"]
 font = ExtResource("2_3mii5")
@@ -1440,6 +1445,235 @@ _data = {
 &"Zelda": SubResource("Animation_0343s")
 }
 
+[sub_resource type="Animation" id="Animation_lbcn2"]
+resource_name = "Dolphin"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:offset_transform_rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.36666667, 0.5),
+"transitions": PackedFloat32Array(1, 1.6817931, 1, 1),
+"update": 0,
+"values": [0.0, -0.3839724354387525, 0.3839724354387525, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("member2:offset_transform_rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.4, 1.6333333, 1.8),
+"transitions": PackedFloat32Array(1, -2, -2, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.767944870877505, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("member3:offset_transform_rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.0082476, 2.2),
+"transitions": PackedFloat32Array(1, -2, -2, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.767944870877505, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("member1:offset_transform_scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5259696, 1, 1.25, 1.4),
+"transitions": PackedFloat32Array(1, 1, -2, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(2, 2), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("member1:offset_transform_rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5259696, 1, 1.4),
+"transitions": PackedFloat32Array(1, 1, -2, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("member2:offset_transform_scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.4, 1.8),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("member3:offset_transform_scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.8, 2.2),
+"transitions": PackedFloat32Array(1, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:position")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.9666667, 3.2, 4),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(0, 292), Vector2(0, 292), Vector2(0, 292), Vector2(-1200, -150)]
+}
+
+[sub_resource type="Animation" id="Animation_gq1oh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:offset_transform_rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("member2:offset_transform_rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("member3:offset_transform_rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("member1:offset_transform_scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("member1:offset_transform_rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("member2:offset_transform_scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("member3:offset_transform_scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(76, 292)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iu8rb"]
+_data = {
+&"Dolphin": SubResource("Animation_lbcn2"),
+&"RESET": SubResource("Animation_gq1oh")
+}
+
 [sub_resource type="LabelSettings" id="LabelSettings_nm7lk"]
 font = ExtResource("2_3mii5")
 
@@ -1480,7 +1714,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1.4, 1.5666667, 1.7, 1.8),
 "transitions": PackedFloat32Array(1, -2, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 2.0943951023931953, -1.3072516097437525, 0.0]
+"values": [0.0, 0.0, 2.0943951023931953, -1.3072516097437523, 0.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1833,7 +2067,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1.4, 1.5666667, 1.7, 1.8),
 "transitions": PackedFloat32Array(1, -2, 1, 1, 1),
 "update": 0,
-"values": [0.0, 0.0, 2.0943951023931953, -1.3072516097437525, 0.0]
+"values": [0.0, 0.0, 2.0943951023931953, -1.3072516097437523, 0.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -2942,9 +3176,348 @@ _data = {
 &"RESET": SubResource("Animation_e03yg")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7svuk"]
+draw_center = false
+border_width_bottom = 8
+border_color = Color(0.5710002, 0.33999997, 1, 1)
+expand_margin_bottom = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_7svuk"]
+font = ExtResource("2_3mii5")
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_j6beo"]
+font = ExtResource("2_3mii5")
+font_size = 20
+
+[sub_resource type="Animation" id="Animation_g3ady"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:offset_transform_rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HBoxContainer/member1:offset_transform_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HBoxContainer/member3:offset_transform_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HBoxContainer/member2:offset_transform_scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HBoxContainer2/member4:offset_transform_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("HBoxContainer2/member5:offset_transform_scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("HBoxContainer/member1:offset_transform_rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("HBoxContainer/member3:offset_transform_rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("HBoxContainer/member2:offset_transform_rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("HBoxContainer2/member4:offset_transform_rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("HBoxContainer2/member5:offset_transform_rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath(".:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(278.5, 799)]
+}
+
+[sub_resource type="Animation" id="Animation_12gt1"]
+resource_name = "TechTeam"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PanelContainer:offset_transform_scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5666667),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:offset_transform_rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HBoxContainer/member1:offset_transform_scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 2.8),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HBoxContainer/member3:offset_transform_scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5666667, 2.8, 3.6),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HBoxContainer/member2:offset_transform_scale")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5666667, 2.4, 3.2),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("HBoxContainer2/member4:offset_transform_scale")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.5666667, 3.2, 4),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("HBoxContainer2/member5:offset_transform_scale")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.5666667, 3.6, 4.4),
+"transitions": PackedFloat32Array(0.5, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("HBoxContainer/member1:offset_transform_rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 6.2831855]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("HBoxContainer/member3:offset_transform_rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.8, 3.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 6.2831855]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("HBoxContainer/member2:offset_transform_rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 2.4, 3.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -6.2831855]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("HBoxContainer2/member4:offset_transform_rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 3.2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -6.2831855]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("HBoxContainer2/member5:offset_transform_rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 3.6, 4.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 6.2831855]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath(".:position")
+tracks/12/interp = 2
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1.3, 1.5666667, 1.8, 4.733333, 5, 5.9),
+"transitions": PackedFloat32Array(2, -2, 1, 1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(278.5, 799), Vector2(278.5, 230), Vector2(278.5, 257.5), Vector2(278.5, 257.5), Vector2(278.5, 257.5), Vector2(278.5, 257.5), Vector2(278.5, -202)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g3ady"]
+_data = {
+&"RESET": SubResource("Animation_g3ady"),
+&"TechTeam": SubResource("Animation_12gt1")
+}
+
 [sub_resource type="Animation" id="Animation_g735x"]
 resource_name = "Credits"
-length = 80.0
+length = 90.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -2979,7 +3552,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 2.7666667, 4.7),
 "transitions": PackedFloat32Array(1, -2, 1),
 "update": 0,
-"values": [Vector2(136, 282.5), Vector2(136, 282.5), Vector2(136, -150)]
+"values": [Vector2(0, 315), Vector2(0, 315), Vector2(0, -150)]
 }
 tracks/3/type = "animation"
 tracks/3/imported = false
@@ -3079,8 +3652,55 @@ tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
 "clips": PackedStringArray("RESET", "JRPG", "Smash"),
-"times": PackedFloat32Array(0, 47.133335, 53.5)
+"times": PackedFloat32Array(0, 52.033333, 58.399998)
 }
+tracks/13/type = "animation"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("ColorRect/TechTeam/TechTeamAnim")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"clips": PackedStringArray("RESET", "TechTeam", "[stop]"),
+"times": PackedFloat32Array(0, 58.3, 64.433334)
+}
+tracks/14/type = "animation"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("ColorRect/DolphinShoals/DolphinAnim")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"clips": PackedStringArray("RESET", "Dolphin", "[stop]"),
+"times": PackedFloat32Array(0, 47.166668, 51.4)
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("ColorRect/End/GameTitle:modulate")
+tracks/15/interp = 2
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 64.90855, 68),
+"transitions": PackedFloat32Array(1, 1, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/16/type = "audio"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Music")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("2_c1t8d")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/16/use_blend = true
 
 [sub_resource type="Animation" id="Animation_h30m1"]
 resource_name = "Fake Credits"
@@ -3200,6 +3820,18 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(136, 282.5)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect/End/GameTitle:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_r4875"]
 _data = {
@@ -3228,15 +3860,14 @@ color = Color(0, 0, 0, 1)
 
 [node name="StartTitle" type="VBoxContainer" parent="ColorRect" unique_id=357235341]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 14
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -440.0
+offset_left = 136.0
 offset_top = -41.5
-offset_right = 445.0
-offset_bottom = 68.50012
+offset_right = 136.0
+offset_bottom = 68.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 40
@@ -3244,14 +3875,35 @@ theme_override_constants/separation = 40
 [node name="GameTitle" type="Label" parent="ColorRect/StartTitle" unique_id=1748583085]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "The Video Game Concert"
 label_settings = SubResource("LabelSettings_a2tf5")
 
 [node name="broughtoyouby" type="Label" parent="ColorRect/StartTitle" unique_id=1455992290]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Brought to you by"
 label_settings = SubResource("LabelSettings_5qtyt")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="End" type="VBoxContainer" parent="ColorRect" unique_id=311753206]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -35.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="GameTitle" type="Label" parent="ColorRect/End" unique_id=1010714203]
+layout_mode = 2
+text = " Fin."
+label_settings = SubResource("LabelSettings_4av4j")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -3381,7 +4033,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = 30.0
 offset_top = -32.00006
-offset_right = 30.000732
+offset_right = 29.999023
 offset_bottom = -14.000061
 grow_horizontal = 2
 grow_vertical = 2
@@ -3566,6 +4218,56 @@ label_settings = SubResource("LabelSettings_thpgf")
 [node name="ZeldaAnim" type="AnimationPlayer" parent="ColorRect/Zelda" unique_id=1069361554]
 libraries/ = SubResource("AnimationLibrary_3w3uj")
 
+[node name="DolphinShoals" type="HBoxContainer" parent="ColorRect" unique_id=1331556465]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 76.0
+offset_top = -32.0
+offset_right = 76.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_scale = Vector2(0, 0)
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="ColorRect/DolphinShoals" unique_id=1695559925]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Dolphin Shoals Remixed - "
+label_settings = SubResource("LabelSettings_thpgf")
+
+[node name="member1" type="Label" parent="ColorRect/DolphinShoals" unique_id=315589039]
+modulate = Color(1, 0.23300004, 0.22000003, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Brian"
+label_settings = SubResource("LabelSettings_thpgf")
+
+[node name="member2" type="Label" parent="ColorRect/DolphinShoals" unique_id=769789147]
+modulate = Color(0.39520007, 0.78, 0.15599999, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Matthew"
+label_settings = SubResource("LabelSettings_thpgf")
+
+[node name="member3" type="Label" parent="ColorRect/DolphinShoals" unique_id=963133933]
+modulate = Color(0, 0.88, 0.7186666, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Ashlyn"
+label_settings = SubResource("LabelSettings_thpgf")
+
+[node name="DolphinAnim" type="AnimationPlayer" parent="ColorRect/DolphinShoals" unique_id=1896370234]
+libraries/ = SubResource("AnimationLibrary_iu8rb")
+
 [node name="Noteblocks" type="HBoxContainer" parent="ColorRect" unique_id=964208838]
 layout_mode = 1
 anchors_preset = 14
@@ -3694,7 +4396,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = 30.0
 offset_top = -32.00006
-offset_right = 30.000488
+offset_right = 29.998535
 offset_bottom = -14.000061
 grow_horizontal = 2
 grow_vertical = 2
@@ -3848,6 +4550,86 @@ label_settings = SubResource("LabelSettings_pjc1l")
 
 [node name="JRPGAnim" type="AnimationPlayer" parent="ColorRect/JRPG" unique_id=1185341690]
 libraries/ = SubResource("AnimationLibrary_12gt1")
+
+[node name="TechTeam" type="VBoxContainer" parent="ColorRect" unique_id=1185115412]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -297.5
+offset_top = 475.0
+offset_right = 297.5
+offset_bottom = 608.0003
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="ColorRect/TechTeam" unique_id=2046475107]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_7svuk")
+
+[node name="GroupName" type="Label" parent="ColorRect/TechTeam/PanelContainer" unique_id=1393692403]
+layout_mode = 2
+text = "Concert Tech Team"
+label_settings = SubResource("LabelSettings_7svuk")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/TechTeam" unique_id=1809986142]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="member1" type="Label" parent="ColorRect/TechTeam/HBoxContainer" unique_id=2018461430]
+modulate = Color(0.33385333, 0.73, 0.1898, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Shadman"
+label_settings = SubResource("LabelSettings_j6beo")
+
+[node name="member2" type="Label" parent="ColorRect/TechTeam/HBoxContainer" unique_id=1628388525]
+modulate = Color(1, 0.27999997, 0.27999997, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Eric"
+label_settings = SubResource("LabelSettings_j6beo")
+
+[node name="member3" type="Label" parent="ColorRect/TechTeam/HBoxContainer" unique_id=1818238039]
+modulate = Color(0.3, 0.8599998, 1, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Jimmy"
+label_settings = SubResource("LabelSettings_j6beo")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ColorRect/TechTeam" unique_id=886031826]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="member4" type="Label" parent="ColorRect/TechTeam/HBoxContainer2" unique_id=1873515225]
+modulate = Color(0.51797104, 0.63106763, 0.6114908, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Gloria"
+label_settings = SubResource("LabelSettings_j6beo")
+
+[node name="member5" type="Label" parent="ColorRect/TechTeam/HBoxContainer2" unique_id=734683827]
+modulate = Color(0.9, 0.65250003, 0.225, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Raymond"
+label_settings = SubResource("LabelSettings_j6beo")
+
+[node name="TechTeamAnim" type="AnimationPlayer" parent="ColorRect/TechTeam" unique_id=654511692]
+libraries/ = SubResource("AnimationLibrary_g3ady")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2133652446]
 libraries/ = SubResource("AnimationLibrary_r4875")

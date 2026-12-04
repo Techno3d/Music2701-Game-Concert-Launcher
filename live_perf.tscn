@@ -13,7 +13,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jowt0"]
 shader = ExtResource("2_lellx")
-shader_parameter/textures = Array[Texture2D]([ExtResource("3_0fj3g"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("3_0fj3g"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("3_0fj3g"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu")])
+shader_parameter/textures = Array[Texture2D]([ExtResource("3_0fj3g"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("3_0fj3g"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu")])
 shader_parameter/counts = Vector2(30, 25)
 shader_parameter/angle_deg = 0.0
 shader_parameter/scale = 0.05
@@ -36,7 +36,7 @@ font_color = Color(0.87, 0.87, 0.87, 0.827451)
 
 [sub_resource type="Resource" id="Resource_opdc7"]
 script = ExtResource("3_2fdmf")
-scene_name = "Rooftop Smash"
+scene_name = "Dolphin Shoals"
 metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
 [sub_resource type="Resource" id="Resource_2fdmf"]
@@ -57,7 +57,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0ex7h")
-start_card = NodePath("CardContainer/RooftopSmash")
+start_card = NodePath("CardContainer/DolphinShoals")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=267128203]
 layout_mode = 1
@@ -130,20 +130,20 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 150
 
-[node name="RooftopSmash" parent="CardContainer" unique_id=1078940829 instance=ExtResource("1_pu7dv")]
+[node name="DolphinShoals" parent="CardContainer" unique_id=1078940829 instance=ExtResource("1_pu7dv")]
 layout_mode = 2
 offset_transform_enabled = true
 focus_neighbor_left = NodePath("../JRPGMedley")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../FrenchHornCard")
-game_name = "Rooftop Smash"
+game_name = "Dolphin Shoals Remixed"
 texture = ExtResource("3_sxgm5")
 change_scene_request = SubResource("Resource_opdc7")
 
 [node name="FrenchHornCard" parent="CardContainer" unique_id=987252293 instance=ExtResource("1_pu7dv")]
 layout_mode = 2
 offset_transform_enabled = true
-focus_neighbor_left = NodePath("../RooftopSmash")
+focus_neighbor_left = NodePath("../DolphinShoals")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../JRPGMedley")
 game_name = "Acapella of Time"
@@ -155,7 +155,7 @@ layout_mode = 2
 offset_transform_enabled = true
 focus_neighbor_left = NodePath("../FrenchHornCard")
 focus_neighbor_top = NodePath("../..")
-focus_neighbor_right = NodePath("../RooftopSmash")
+focus_neighbor_right = NodePath("../DolphinShoals")
 game_name = "JRPG Melody"
 texture = ExtResource("4_en5ip")
 change_scene_request = SubResource("Resource_jwy2o")

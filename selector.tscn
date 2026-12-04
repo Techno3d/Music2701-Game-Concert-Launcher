@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://nw4anjsr5l3g" path="res://resources/rounded-square-arrow-indicator-right-svgrepo-com.svg" id="4_sqkg4"]
 [ext_resource type="PackedScene" uid="uid://cdqclr02c7nq8" path="res://interactive_games.tscn" id="4_vfsr3"]
 [ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="5_vfsr3"]
+[ext_resource type="AudioStream" uid="uid://cs2fxhcc58mwc" path="res://resources/swipe_sound_by_u_r9am5j3c5j.mp3" id="8_71e8h"]
 [ext_resource type="Texture2D" uid="uid://dlutcwo0hio15" path="res://resources/test_qr.png" id="8_n7q7y"]
 [ext_resource type="Script" uid="uid://d2npqi61s76px" path="res://src/vote_time_shade.gd" id="9_b0sqd"]
 
@@ -254,6 +255,10 @@ flip_h = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/MoveSelector" unique_id=809470930]
 libraries/ = SubResource("AnimationLibrary_b0sqd")
 autoplay = &"Arrow Suggest"
+
+[node name="SwipeSFX" type="AudioStreamPlayer" parent="CanvasLayer/MoveSelector" unique_id=1952564782]
+stream = ExtResource("8_71e8h")
+volume_db = 2.0
 
 [node name="VotingLayer" type="CanvasLayer" parent="." unique_id=288910520]
 

@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://dhvncdlhy40bv" path="res://fake_credits.gd" id="1_0sg6f"]
 [ext_resource type="Texture2D" uid="uid://fibl23a5lh5g" path="res://resources/clapping_hands.png" id="2_a2tf5"]
+[ext_resource type="AudioStream" uid="uid://bof7pavp5ni7l" path="res://resources/green_hill_zone.mp3" id="3_cx8ui"]
 [ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="3_lr4h5"]
 [ext_resource type="Texture2D" uid="uid://pexwapolgkyy" path="res://resources/screenbreak.svg" id="4_lr4h5"]
+[ext_resource type="Texture2D" uid="uid://dlutcwo0hio15" path="res://resources/test_qr.png" id="4_ocf8y"]
 [ext_resource type="Texture2D" uid="uid://b6m3de0c2dpwx" path="res://resources/ff6operabouquet.png" id="5_ew2m8"]
 [ext_resource type="PackedScene" uid="uid://de4xfx5x8tjo3" path="res://game_card.tscn" id="5_s0l85"]
 [ext_resource type="Texture2D" uid="uid://u738n4odk16b" path="res://resources/secret_level.png" id="6_yxmly"]
 [ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="7_i3khy"]
+[ext_resource type="AudioStream" uid="uid://nmievfxljhns" path="res://resources/652325__applecorey__thunder-johor-bahru-triple-layer.wav" id="11_skp2x"]
+[ext_resource type="AudioStream" uid="uid://d4fdsi670h8k0" path="res://resources/446383__hadahector__electric-woosh.wav" id="12_6mpcb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a2tf5"]
 font = ExtResource("3_lr4h5")
@@ -1172,6 +1176,33 @@ tracks/7/keys = {
 "clips": PackedStringArray("RESET", "Sekai", "[stop]"),
 "times": PackedFloat32Array(0, 19.466667, 25.5)
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("MarginContainer/QRCodePanelContainer:offset_transform_position")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0, 300), Vector2(0, 0)]
+}
+tracks/9/type = "audio"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Music")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_cx8ui")
+}],
+"times": PackedFloat32Array(1.0333333)
+}
+tracks/9/use_blend = true
 
 [sub_resource type="Animation" id="Animation_s0l85"]
 length = 0.001
@@ -1223,6 +1254,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(136, 282.5)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MarginContainer/QRCodePanelContainer:offset_transform_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 300)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yxmly"]
 _data = {
@@ -1259,6 +1302,15 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 [sub_resource type="Gradient" id="Gradient_i3khy"]
 offsets = PackedFloat32Array(0, 0.5375, 1)
 colors = PackedColorArray(0.59, 0.1711, 0.1711, 1, 0.29230002, 0.79, 0.67387, 1, 0.97, 1, 0.39999998, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cx8ui"]
+bg_color = Color(0.24313726, 0.2509804, 0.27058825, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 15.0
 
 [sub_resource type="Gradient" id="Gradient_ocf8y"]
 offsets = PackedFloat32Array(0, 0.36772487, 0.7380952, 1)
@@ -1312,7 +1364,7 @@ anchor_bottom = 0.5
 offset_left = -440.0
 offset_top = -41.5
 offset_right = 445.0
-offset_bottom = 68.50018
+offset_bottom = 68.500275
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 40
@@ -1570,9 +1622,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 25
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 15
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1445291411]
 layout_mode = 2
@@ -1619,6 +1672,21 @@ scale_amount_min = 0.02
 scale_amount_max = 0.04
 color_ramp = SubResource("Gradient_ew2m8")
 color_initial_ramp = SubResource("Gradient_i3khy")
+
+[node name="QRCodePanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=677490224]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 300)
+theme_override_styles/panel = SubResource("StyleBoxFlat_cx8ui")
+
+[node name="QRCode" type="TextureRect" parent="MarginContainer/QRCodePanelContainer" unique_id=690756606]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(150, 150)
+layout_mode = 2
+texture = ExtResource("4_ocf8y")
+expand_mode = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=508755521]
 autostart = true
@@ -1740,8 +1808,11 @@ scale_amount_max = 0.08
 color_ramp = SubResource("Gradient_7svuk")
 
 [node name="Crack" type="AudioStreamPlayer" parent="Break" unique_id=1502546170]
+stream = ExtResource("11_skp2x")
 
 [node name="Woosh" type="AudioStreamPlayer" parent="Break" unique_id=2035827703]
+stream = ExtResource("12_6mpcb")
+volume_db = 2.0
 
 [node name="BreakCreditsTimer" type="Timer" parent="." unique_id=1966742856]
 wait_time = 21.0

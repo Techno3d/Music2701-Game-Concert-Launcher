@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="3_y2dae"]
 [ext_resource type="Texture2D" uid="uid://byhf7wmi212f7" path="res://resources/spacer.png" id="4_gvxk5"]
 [ext_resource type="Texture2D" uid="uid://3tpgstyv08fx" path="res://resources/Noteblocks.png" id="4_xttew"]
+[ext_resource type="Texture2D" uid="uid://1sn8ga6y5mxh" path="res://resources/RooftopSmash.png" id="7_op7hi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8jpir"]
 shader = ExtResource("2_bs47x")
@@ -34,7 +35,7 @@ font_color = Color(0.87, 0.87, 0.87, 0.827451)
 
 [sub_resource type="Resource" id="Resource_en5ip"]
 script = ExtResource("3_y2dae")
-scene_name = "Audience Control"
+scene_name = "Rooftop Smash"
 metadata/_custom_type_script = "uid://berbse0c5vpgv"
 
 [sub_resource type="Resource" id="Resource_iop10"]
@@ -127,21 +128,20 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 150
 
-[node name="ChatControlCard" parent="CardContainer" unique_id=1078940829 instance=ExtResource("2_y2dae")]
+[node name="RooftopSmash" parent="CardContainer" unique_id=1078940829 instance=ExtResource("2_y2dae")]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1, 1)
 focus_neighbor_left = NodePath("../NoteBlockCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../Fluetennis")
-game_name = "Audience Control"
+game_name = "Rooftop Smash"
+texture = ExtResource("7_op7hi")
 change_scene_request = SubResource("Resource_en5ip")
 
 [node name="Fluetennis" parent="CardContainer" unique_id=987252293 instance=ExtResource("2_y2dae")]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1, 1)
-focus_neighbor_left = NodePath("../ChatControlCard")
+focus_neighbor_left = NodePath("../RooftopSmash")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../NoteBlockCard")
 game_name = "Flutennis"
@@ -150,10 +150,9 @@ change_scene_request = SubResource("Resource_iop10")
 [node name="NoteBlockCard" parent="CardContainer" unique_id=930951584 instance=ExtResource("2_y2dae")]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_scale = Vector2(1, 1)
 focus_neighbor_left = NodePath("../Fluetennis")
 focus_neighbor_top = NodePath("../..")
-focus_neighbor_right = NodePath("../ChatControlCard")
+focus_neighbor_right = NodePath("../RooftopSmash")
 game_name = "Noteblocks"
 texture = ExtResource("4_xttew")
 change_scene_request = SubResource("Resource_xttew")

@@ -10,6 +10,7 @@ var is_focused := false
 @onready var right_arrow: Control = $MarginContainer/RightArrow
 @onready var left_arrow: Control = $MarginContainer/LeftArrow
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
+@onready var swipe_sfx: AudioStreamPlayer = $SwipeSFX
 
 func setup(selectors: Array[GenreScreen], idx, width) -> void :
 	selector_list = selectors
@@ -49,12 +50,14 @@ func show_arrows():
 		left_arrow.show()
 
 func move_right():
+	swipe_sfx.play()
 	current_idx += 1
 	show_arrows()
 	for i in range(length):
 		selector_list[i].position.x = screen_width*(i+1-current_idx)
 
 func move_left():
+	swipe_sfx.play()
 	current_idx -= 1
 	show_arrows()
 	for i in range(length):

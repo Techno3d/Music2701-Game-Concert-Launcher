@@ -26,9 +26,12 @@ func _ready() -> void:
 		selector.focus_next = move_selector.get_path()
 		selector_list.append(selector)
 		selector.all_collected.connect(func():
+			var all_cards := true
 			for screen in selector_list:
-				if screen.all_cards_collected:
-					get_tree().change_scene_to_packed(fake_credits)
+				if !screen.all_cards_collected:
+					all_cards = false
+			if all_cards:
+				get_tree().change_scene_to_packed(fake_credits)
 		)
 		add_child(selector)
 	move_selector.setup(selector_list, 0, size.x)

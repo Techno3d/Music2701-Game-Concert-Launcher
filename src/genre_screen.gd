@@ -4,7 +4,7 @@ extends Control
 @export var start_card: Control
 @onready var collected_lbl: Label = $MarginContainer/HBoxContainer/Collected
 @onready var card_container: Control = $CardContainer
-@onready var card_container2: Control = $Container
+var card_container2: Control
 var cards_collected: Array[bool]
 var cards: Array[GameCard]
 var num_collected := 0
@@ -20,9 +20,11 @@ func is_all_collected():
 	return collected
 
 func _ready() -> void:
+	card_container2 = $CardContainer if !find_children("CardContainer").is_empty() else null
 	start_card.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
 	var children = card_container.get_children()
-	children.append_array(card_container2.get_children())
+	if card_container2:
+		children.append_array(card_container2.get_children())
 	for node in children:
 		if node is GameCard:
 			cards_collected.append(false)

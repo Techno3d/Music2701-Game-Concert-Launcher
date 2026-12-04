@@ -13,10 +13,6 @@ var status := 0
 @export var host: String = "127.0.0.1"
 @export var port: int = 8071
 
-func _ready() -> void:
-	status = stream.get_status()
-	_connect_to_socket()
-
 func _connect_to_socket():
 	var new_status = stream.connect_to_host(host, port)
 	if new_status != OK:
@@ -100,3 +96,7 @@ func get_encore_result():
 	var request = JSON.stringify({"command": "get encore result"})
 	if !_send(request):
 		print("failed to send get encore result")
+
+func start_connect() -> void:
+	status = stream.get_status()
+	_connect_to_socket()
