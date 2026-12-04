@@ -33,7 +33,9 @@ const voterId = getVoterId();
 
 // ---------- state ----------
 const state = {
+    mode: "idle",
     voting: false,
+    encore: false,
     session: null,
     options: [],
     eliminated: [],   // indices into options (names also accepted)
@@ -67,7 +69,9 @@ function applyServerState(data) {
     const prevSession = state.session;
     const prevOptions = JSON.stringify(state.options);
 
-    state.voting = !!data.voting_status;
+    state.mode = data.mode || (data.encore_status ? "encore" : data.voting_status ? "voting" : "idle");
+    state.voting = state.mode === "voting" && !!data.voting_status;
+    state.encore = state.mode === "encore" && !!data.encore_status;
 
     if (state.voting) {
         // If the server doesn't send session_num, count rounds locally (lock won't survive a refresh).
@@ -128,6 +132,15 @@ function setMsg(title, sub, idle) {
 }
 
 function render() {
+    document.querySelector(".gb").classList.toggle("encore-mode", state.encore);
+
+    if (state.encore) {
+        el.art.classList.add("hidden"); el.card.classList.add("hidden"); el.hud.classList.add("hidden");
+        el.navL.classList.add("hidden"); el.navR.classList.add("hidden");
+        el.msg.classList.add("hidden");
+        return;
+    }
+
     // Nothing to show: idle LCD
     if (!state.voting || !state.options.length) {
         el.art.classList.add("hidden"); el.card.classList.add("hidden"); el.hud.classList.add("hidden");
@@ -261,6 +274,7 @@ function popClap() {
 }
 
 function clap() {
+    if (!state.encore) return;
     sendClap();
     popClap();
     if (navigator.vibrate) navigator.vibrate(8);

@@ -62,6 +62,8 @@ def process_websocket_commands(data,server):
             server.all_group_options = group_elements
             server.disabled_options = [ge for ge in group_elements if ge not in candidates]
             server.voting_session = True
+            server.encore_session = False
+            server.session_num += 1
             server.votes.clear()
             for i in candidates:
                 server.votes[i] = 0
@@ -69,6 +71,7 @@ def process_websocket_commands(data,server):
             server.broadcast_state()
         case "get result":
             server.voting_session = False
+            server.encore_session = False
             message = json.dumps({item[0]:item[1] for item in server.votes.most_common()})
 
             server.broadcast_state()
@@ -77,6 +80,18 @@ def process_websocket_commands(data,server):
             message = json.dumps({item[0]:item[1] for item in server.votes.most_common()})
 
             print("Getting status")
+        case "start encore":
+            server.voting_session = False
+            server.encore_session = True
+            server.encore_votes = 0
+            server.broadcast_state()
+        case "get encore status":
+            message = json.dumps({"votes": server.encore_votes})
+        case "get encore result":
+            server.encore_session = False
+            server.voting_session = False
+            message = json.dumps({"votes": server.encore_votes})
+            server.broadcast_state()
         case _ :
             print(f" unknown command: {command}")
     return message

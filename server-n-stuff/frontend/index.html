@@ -79,6 +79,12 @@ body{background:#1c1c24;display:flex;justify-content:center;align-items:center;m
 .pops{position:absolute;left:50%;top:18px;width:0;height:0;pointer-events:none}
 .pop{position:absolute;left:0;top:0;font-size:24px;animation:rise .8s ease-out forwards}
 @keyframes rise{from{opacity:1;transform:translate(var(--dx),0)}to{opacity:0;transform:translate(var(--dx),-90px) scale(1.3)}}
+.gb:not(.encore-mode) .encore{display:none}
+.gb.encore-mode{width:100%;max-width:none;min-height:100dvh;background:transparent;border-radius:0;padding:0;box-shadow:none;gap:0;align-items:center;justify-content:center}
+.gb.encore-mode>:not(.encore){display:none}
+.gb.encore-mode .encore{width:100%;min-height:100dvh;margin:0;justify-content:center}
+.gb.encore-mode .clap{width:min(70vw,280px);height:min(70vw,280px);font-size:min(34vw,140px)}
+.gb.encore-mode .encore-label{display:none}
 </style>
 </head>
 <body>
