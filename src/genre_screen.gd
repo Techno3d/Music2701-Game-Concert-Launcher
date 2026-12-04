@@ -4,10 +4,12 @@ extends Control
 @export var start_card: Control
 @onready var collected_lbl: Label = $MarginContainer/HBoxContainer/Collected
 @onready var card_container: Control = $CardContainer
+@onready var card_container2: Control = $Container
 var cards_collected: Array[bool]
 var cards: Array[GameCard]
 var num_collected := 0
 var all_cards_collected := false
+var time := 0.0
 
 signal all_collected()
 
@@ -20,7 +22,7 @@ func is_all_collected():
 func _ready() -> void:
 	start_card.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
 	var children = card_container.get_children()
-	children.append_array(get_children())
+	children.append_array(card_container2.get_children())
 	for node in children:
 		if node is GameCard:
 			cards_collected.append(false)
@@ -42,7 +44,16 @@ func _ready() -> void:
 				cards_collected[idx] = false
 				all_cards_collected = false
 			)
+			(node as GameCard).focus_entered.connect(func(): time = 0)
 	collected_lbl.text = "(%d/%d)" % [num_collected, cards_collected.size()]
 
 func pass_down():
 	start_card.grab_focus()
+
+func _process(delta: float) -> void:
+	time += delta
+	for card: GameCard in cards:
+		if card.has_focus():
+			card.offset_transform_position_ratio.y = 0.1*sin(1.1*time)
+		else:
+			card.offset_transform_position_ratio.y = 0

@@ -948,6 +948,139 @@ _data = {
 &"RESET": SubResource("Animation_skp2x")
 }
 
+[sub_resource type="Animation" id="Animation_6mpcb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:offset_transform_rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("member1:offset_transform_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("member1:offset_transform_rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(30, 291.99994)]
+}
+
+[sub_resource type="Animation" id="Animation_0tm5h"]
+resource_name = "Sekai"
+length = 6.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:offset_transform_rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1.6817931, 1),
+"update": 0,
+"values": [0.0, 0.9599310885968813, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("member1:offset_transform_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5259696, 1, 1.25, 1.4),
+"transitions": PackedFloat32Array(1, 1, -2, -2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("member1:offset_transform_rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5259696, 1, 1.1953856, 1.4),
+"transitions": PackedFloat32Array(1, 1, -2, -2, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.3490658503988659, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.9333336, 2.1666667, 2.9666),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1),
+"update": 0,
+"values": [Vector2(30, 291.99994), Vector2(30, 291.99994), Vector2(30, 291.99994), Vector2(-1226, 702)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mjp8d"]
+_data = {
+&"RESET": SubResource("Animation_6mpcb"),
+&"Sekai": SubResource("Animation_0tm5h")
+}
+
 [sub_resource type="Animation" id="Animation_lr4h5"]
 resource_name = "Fake Credits"
 length = 40.0
@@ -1006,8 +1139,8 @@ tracks/4/path = NodePath("ColorRect/RhythmRemix/RhythmRemixAnimator")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"clips": PackedStringArray("RESET", "Remix Pop"),
-"times": PackedFloat32Array(0, 5.2)
+"clips": PackedStringArray("RESET", "Remix Pop", "[stop]"),
+"times": PackedFloat32Array(0, 5.2, 9.433333)
 }
 tracks/5/type = "animation"
 tracks/5/imported = false
@@ -1016,18 +1149,28 @@ tracks/5/path = NodePath("ColorRect/GGDBA/GDGBAAnimator")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"clips": PackedStringArray("RESET", "GD"),
-"times": PackedFloat32Array(0, 9.366667)
+"clips": PackedStringArray("RESET", "GD", "[stop]"),
+"times": PackedFloat32Array(0, 9.366667, 13.533334)
 }
 tracks/6/type = "animation"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("ColorRect/FreakyGuitars/GDGBAAnimator")
+tracks/6/path = NodePath("ColorRect/FreakyGuitars/GuitarsAnim")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"clips": PackedStringArray("RESET", "Guitars"),
-"times": PackedFloat32Array(0, 13.4)
+"clips": PackedStringArray("RESET", "Guitars", "[stop]"),
+"times": PackedFloat32Array(0, 13.4, 19.566668)
+}
+tracks/7/type = "animation"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ColorRect/Sekai/SekaiAnim")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"clips": PackedStringArray("RESET", "Sekai", "[stop]"),
+"times": PackedFloat32Array(0, 19.466667, 25.5)
 }
 
 [sub_resource type="Animation" id="Animation_s0l85"]
@@ -1169,7 +1312,7 @@ anchor_bottom = 0.5
 offset_left = -440.0
 offset_top = -41.5
 offset_right = 445.0
-offset_bottom = 68.50015
+offset_bottom = 68.50018
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 40
@@ -1198,7 +1341,7 @@ anchor_bottom = 0.5
 offset_left = -500.0
 offset_top = -32.0
 offset_right = 500.0
-offset_bottom = 32.0
+offset_bottom = 31.99997
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_scale = Vector2(0, 0)
@@ -1265,7 +1408,7 @@ anchor_bottom = 0.5
 offset_left = -500.0
 offset_top = -32.0
 offset_right = 500.0
-offset_bottom = 32.00006
+offset_bottom = 32.000122
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_scale = Vector2(0, 0)
@@ -1315,8 +1458,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -546.0
 offset_top = -32.00006
-offset_right = 545.9983
-offset_bottom = 32.000122
+offset_right = 545.9973
+offset_bottom = 32.00006
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_scale = Vector2(0, 0)
@@ -1378,8 +1521,43 @@ offset_transform_scale = Vector2(0, 0)
 text = "Mathew"
 label_settings = SubResource("LabelSettings_thpgf")
 
-[node name="GDGBAAnimator" type="AnimationPlayer" parent="ColorRect/FreakyGuitars" unique_id=382790772]
+[node name="GuitarsAnim" type="AnimationPlayer" parent="ColorRect/FreakyGuitars" unique_id=382790772]
 libraries/ = SubResource("AnimationLibrary_6mpcb")
+
+[node name="Sekai" type="HBoxContainer" parent="ColorRect" unique_id=2142210501]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -546.0
+offset_top = -32.00006
+offset_right = 545.9983
+offset_bottom = 32.000122
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_scale = Vector2(0, 0)
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="ColorRect/Sekai" unique_id=1632772131]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Project Sekai Memoria - "
+label_settings = SubResource("LabelSettings_thpgf")
+
+[node name="member1" type="Label" parent="ColorRect/Sekai" unique_id=1122933640]
+modulate = Color(0.25588536, 0.5070608, 0.91251314, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+text = "Caelus"
+label_settings = SubResource("LabelSettings_thpgf")
+
+[node name="SekaiAnim" type="AnimationPlayer" parent="ColorRect/Sekai" unique_id=2062339249]
+libraries/ = SubResource("AnimationLibrary_mjp8d")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2133652446]
 libraries/ = SubResource("AnimationLibrary_yxmly")
@@ -1446,6 +1624,7 @@ color_initial_ramp = SubResource("Gradient_i3khy")
 autostart = true
 
 [node name="Break" type="TextureRect" parent="." unique_id=936450040]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1565,6 +1744,7 @@ color_ramp = SubResource("Gradient_7svuk")
 [node name="Woosh" type="AudioStreamPlayer" parent="Break" unique_id=2035827703]
 
 [node name="BreakCreditsTimer" type="Timer" parent="." unique_id=1966742856]
+wait_time = 21.0
 one_shot = true
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=245473642]

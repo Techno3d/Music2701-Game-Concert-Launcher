@@ -146,7 +146,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.36402223, 0.65093255, 0.9362907, 1)
 
-[node name="Label" type="Label" parent="." unique_id=988076825]
+[node name="Pivot" type="Control" parent="." unique_id=1622230951]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -154,9 +154,23 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -11.5
+offset_top = -20.0
 offset_right = 20.0
-offset_bottom = 11.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Pivot" unique_id=988076825]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -30.0
+offset_right = 450.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Begin Adventure"

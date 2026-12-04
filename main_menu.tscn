@@ -1,11 +1,50 @@
 [gd_scene format=3 uid="uid://h1g8sq6rqbx2"]
 
 [ext_resource type="Script" uid="uid://dg0is3ulsyvv3" path="res://src/main_menu.gd" id="1_06t4h"]
+[ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_7vrkn"]
+[ext_resource type="Shader" uid="uid://ukp6uq8ufujq" path="res://moves_shader.gdshader" id="2_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://bxvpknajl1x2a" path="res://resources/tile_0000.png" id="3_qe12f"]
+[ext_resource type="Texture2D" uid="uid://dul8b3tajn343" path="res://resources/tile_0001.png" id="4_8qtwp"]
+[ext_resource type="Texture2D" uid="uid://byhf7wmi212f7" path="res://resources/spacer.png" id="4_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://cn8vfxcppmjbq" path="res://resources/tile_0002.png" id="5_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://ccgglsmnfek1c" path="res://resources/tile_0003.png" id="6_0o4t1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7svuk"]
+shader = ExtResource("2_fu7sn")
+shader_parameter/textures = Array[Texture2D]([ExtResource("3_qe12f"), ExtResource("4_nlkkf"), ExtResource("4_nlkkf"), ExtResource("4_8qtwp"), ExtResource("4_nlkkf"), ExtResource("4_nlkkf"), ExtResource("5_dy7ct"), ExtResource("4_nlkkf"), ExtResource("4_nlkkf"), ExtResource("6_0o4t1"), ExtResource("4_nlkkf"), ExtResource("4_nlkkf")])
+shader_parameter/counts = Vector2(30, 25)
+shader_parameter/angle_deg = -10.0
+shader_parameter/scale = 0.05
+shader_parameter/move_dir = Vector2(1, -1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7svuk"]
+bg_color = Color(0.27499998, 0.242, 0.44, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_7svuk"]
-font_size = 50
+font = ExtResource("2_7vrkn")
+font_size = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qtwp"]
+bg_color = Color(0.27499998, 0.242, 0.44, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_5qtyt"]
+font = ExtResource("2_7vrkn")
 font_size = 30
 
 [node name="MainMenu" type="Control" unique_id=1184917052]
@@ -26,6 +65,15 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.3870442, 0.3518048, 0.5625336, 1)
 
+[node name="TextureRect" type="ColorRect" parent="." unique_id=535167404]
+material = SubResource("ShaderMaterial_7svuk")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2074329196]
 layout_mode = 1
 anchors_preset = 15
@@ -34,22 +82,52 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_top = 50
-theme_override_constants/margin_bottom = 50
+theme_override_constants/margin_bottom = 80
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1142957160]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1555255389]
+[node name="Control" type="Control" parent="MarginContainer/VBoxContainer" unique_id=77960355]
 layout_mode = 2
-text = "The 2701 Game Collection"
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=988932221]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7svuk")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer" unique_id=1555255389]
+layout_mode = 2
+text = "The Video Game Concert"
 label_settings = SubResource("LabelSettings_7svuk")
 
 [node name="Control2" type="Control" parent="MarginContainer/VBoxContainer" unique_id=215662512]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1343815072]
+[node name="Control3" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1114467868]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/VBoxContainer/Control3" unique_id=1001825895]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.0
+offset_top = -15.0
+offset_right = 165.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_8qtwp")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/Control3/PanelContainer2" unique_id=1343815072]
 layout_mode = 2
 text = "Press Start"
 label_settings = SubResource("LabelSettings_5qtyt")

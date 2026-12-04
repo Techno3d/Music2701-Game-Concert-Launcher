@@ -1,5 +1,8 @@
 extends Control
 
+@onready var main_label_pivot: Control = $Pivot
+var time := 0.
+
 @export var selector_categories: Array[PackedScene]
 @onready var move_selector: MoveSelector = $CanvasLayer/MoveSelector
 var selector_list: Array[GenreScreen] = []
@@ -107,3 +110,7 @@ func process_winner(data):
 	hacky_cards_to_be_collected[card_idx].grab_focus()
 	await get_tree().create_timer(0.5).timeout
 	hacky_cards_to_be_collected[card_idx].collect()
+
+func _process(delta: float) -> void:
+	time += delta
+	main_label_pivot.rotation_degrees = 5 * sin(time)
