@@ -46,7 +46,7 @@ class Server():
         @self.app_router.get("/", status_code=status.HTTP_200_OK)
         async def index():
             frontend_dir = Path(__file__).resolve().parent / "frontend"
-            return FileResponse(frontend_dir / "client.html")
+            return FileResponse(frontend_dir / "index.html")
 
         @self.app_router.post("/submit_vote", status_code=status.HTTP_200_OK)
         async def submit_vote(data: structs.Vote):

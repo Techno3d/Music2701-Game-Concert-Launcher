@@ -14,6 +14,7 @@ from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 
 SOCKET_HOST = "167.172.193.63"
+# SOCKET_HOST = "localhost"
 SOCKET_PORT = 8071
 
 
@@ -42,7 +43,7 @@ def launch_api(server):
 
     uvicorn.run(
         app=app,
-        host="167.172.193.63",
+        host=SOCKET_HOST,
         port=8888,
     )
 
