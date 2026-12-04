@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2701 Voting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+:root{--shell:#cfcbc0;--shell-d:#a29e92;--bezel:#575a6b;--lcd:#8bac0f;--lcd-d:#0f380f;--btn:#a3174f;--ink:#2b2b33}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+html,body{margin:0;min-height:100%}
+body{background:#1c1c24;display:flex;justify-content:center;align-items:center;min-height:100dvh;
+  font-family:"Press Start 2P",ui-monospace,monospace;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+
+.gb{width:min(100%,400px);background:var(--shell);border-radius:14px 14px 80px 14px;padding:20px 20px 40px;
+  box-shadow:inset -4px -4px 0 var(--shell-d),0 12px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:16px}
+
+.bezel{background:var(--bezel);border-radius:10px 10px 44px 10px;padding:14px 16px 12px}
+.bezel-top{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:10px;color:#b9bccb;font-size:6px}
+.led{width:7px;height:7px;border-radius:50%;background:#4a1d1d;transition:background .2s}
+.led.on{background:#ff3b3b;box-shadow:0 0 6px #ff3b3b}
+
+/* the LCD: art lives here, with a HUD and a message layer on top */
+.screen{position:relative;aspect-ratio:5/4;background:var(--lcd);border:3px solid #2a2c38;overflow:hidden}
+.art,.card{position:absolute;inset:0;width:100%;height:100%}
+.art{object-fit:cover}
+.card{display:flex;align-items:center;justify-content:center;font-size:56px;color:#fff;text-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.hidden{display:none!important}
+
+.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:6px;font-size:7px;color:#fff}
+.hud-row{display:flex;justify-content:space-between;align-items:center}
+.hud span.tag{background:rgba(0,0,0,.6);padding:4px 5px}
+.dots{display:flex;gap:4px;background:rgba(0,0,0,.6);padding:4px 5px}
+.dot{width:8px;height:8px;border:2px solid #fff;opacity:.9}
+.dot.cur{background:#fff}
+.dot.out{opacity:.25;border-style:dashed}
+
+/* on-screen arrows: show there are more options either side */
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:58px;border:0;padding:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:2}
+.nav.l{left:0;border-radius:0 8px 8px 0}
+.nav.r{right:0;border-radius:8px 0 0 8px}
+.nav i{width:0;height:0;border-style:solid}
+.nav.l i{border-width:9px 12px 9px 0;border-color:transparent #fff transparent transparent;animation:nudgeL 1.2s ease-in-out infinite}
+.nav.r i{border-width:9px 0 9px 12px;border-color:transparent transparent transparent #fff;animation:nudgeR 1.2s ease-in-out infinite}
+.nav.down{transform:translateY(-50%);filter:brightness(.7)}
+@keyframes nudgeL{50%{transform:translateX(-4px)}}
+@keyframes nudgeR{50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.nav i{animation:none!important}}
+
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  text-align:center;padding:14px;background:rgba(15,56,15,.88);color:var(--lcd);font-size:11px;line-height:1.7}
+.msg.idle{background:var(--lcd);color:var(--lcd-d)}
+.msg small{font-size:7px;line-height:1.8}
+.msg.idle small{animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.msg.idle small{animation:none}}
+
+.brand{font-size:11px;color:#3a3b78;font-style:italic;letter-spacing:1px;padding-left:4px}
+
+.controls{display:flex;justify-content:space-between;align-items:center;padding:8px 4px 0}
+.dpad{display:flex}
+.dpad button{width:64px;height:64px;background:var(--ink);border:0;padding:0;color:#ddd;font:inherit;font-size:16px}
+.dpad .l{border-radius:10px 0 0 10px;border-right:2px solid #000}
+.dpad .r{border-radius:0 10px 10px 0}
+
+.ab{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:#3a3b78;margin-right:6px}
+.round{width:68px;height:68px;border-radius:50%;border:0;background:var(--btn);box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),0 3px 0 var(--shell-d)}
+
+
+.down{transform:translateY(2px);filter:brightness(.8)}
+</style>
+</head>
+<body>
+<main class="gb">
+  <div class="bezel">
+    <div class="bezel-top"><span class="led" id="led"></span><span>CONNECTION</span></div>
+    <div class="screen" id="screen">
+      <!-- Option art. Swap images in OPTION_IMAGES (client_code.js); options without one get a generated card. -->
+      <img class="art hidden" id="art" alt="">
+      <div class="card hidden" id="card"></div>
+
+      <div class="hud hidden" id="hud">
+        <div class="hud-row"><span class="tag" id="hudRound"></span><span class="tag" id="hudPos"></span></div>
+        <div class="hud-row"><span class="dots" id="dots"></span></div>
+      </div>
+
+      <button class="nav l hidden" id="navL" data-key="left" aria-label="Previous option"><i></i></button>
+      <button class="nav r hidden" id="navR" data-key="right" aria-label="Next option"><i></i></button>
+
+      <div class="msg idle" id="msg"><div id="msgTitle">WAITING</div><small id="msgSub">for the next round</small></div>
+    </div>
+  </div>
+
+  <div class="brand">2701 VOTING</div>
+
+  <div class="controls">
+    <div class="dpad" aria-label="Choose option">
+      <button class="l" data-key="left" aria-label="Previous option">&#9664;</button>
+      <button class="r" data-key="right" aria-label="Next option">&#9654;</button>
+    </div>
+    <div class="ab">
+      <button class="round" data-key="a" aria-label="Vote"></button>A
+    </div>
+  </div>
+</main>
+
+<script src="client_code.js"></script>
+</body>
+</html>
