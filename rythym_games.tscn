@@ -154,7 +154,7 @@ offset_transform_enabled = true
 focus_neighbor_left = NodePath("../GDGBACard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../GDGBACard")
-focus_neighbor_bottom = NodePath("../../Container/RhythmBuilder")
+focus_neighbor_bottom = NodePath("../../Thingy/RhythmBuilder")
 game_name = "Rhythm Remix"
 texture = ExtResource("3_stjwn")
 change_scene_request = SubResource("Resource_7svuk")
@@ -165,7 +165,7 @@ offset_transform_enabled = true
 focus_neighbor_left = NodePath("../RhythmRemix")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../RhythmRemix")
-focus_neighbor_bottom = NodePath("../../Container/RhythmBuilder")
+focus_neighbor_bottom = NodePath("../../Thingy/RhythmBuilder")
 game_name = "Geometry Dash Advanced"
 texture = ExtResource("9_pd350")
 change_scene_request = SubResource("Resource_j01if")
@@ -174,7 +174,7 @@ change_scene_request = SubResource("Resource_j01if")
 layout_mode = 2
 offset_transform_enabled = true
 focus_neighbor_left = NodePath("../SekaiCard")
-focus_neighbor_top = NodePath("../../Container/RhythmBuilder")
+focus_neighbor_top = NodePath("../../Thingy/RhythmBuilder")
 focus_neighbor_right = NodePath("../SekaiCard")
 focus_neighbor_bottom = NodePath("../RhythmRemix")
 game_name = "Freaky Guitars"
@@ -185,14 +185,14 @@ change_scene_request = SubResource("Resource_thpgf")
 layout_mode = 2
 offset_transform_enabled = true
 focus_neighbor_left = NodePath("../FreakyGuitars")
-focus_neighbor_top = NodePath("../../Container/RhythmBuilder")
+focus_neighbor_top = NodePath("../../Thingy/RhythmBuilder")
 focus_neighbor_right = NodePath("../FreakyGuitars")
 focus_neighbor_bottom = NodePath("../GDGBACard")
 game_name = "Project Sekai"
 texture = ExtResource("11_2ucd8")
 change_scene_request = SubResource("Resource_stjwn")
 
-[node name="Container" type="HBoxContainer" parent="." unique_id=1029704271]
+[node name="Thingy" type="HBoxContainer" parent="." unique_id=1029704271]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -206,7 +206,7 @@ offset_bottom = 106.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RhythmBuilder" parent="Container" unique_id=1078940829 instance=ExtResource("1_afa4q")]
+[node name="RhythmBuilder" parent="Thingy" unique_id=1078940829 instance=ExtResource("1_afa4q")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

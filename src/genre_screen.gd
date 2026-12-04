@@ -20,12 +20,13 @@ func is_all_collected():
 	return collected
 
 func _ready() -> void:
-	card_container2 = $CardContainer if !find_children("CardContainer").is_empty() else null
+	card_container2 = $Thingy if !find_children("Thingy").is_empty() else null
 	start_card.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
 	var children = card_container.get_children()
 	if card_container2:
 		children.append_array(card_container2.get_children())
 	for node in children:
+		print(node.name)
 		if node is GameCard:
 			cards_collected.append(false)
 			cards.append(node)
