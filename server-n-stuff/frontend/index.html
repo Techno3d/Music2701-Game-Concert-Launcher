@@ -69,6 +69,16 @@ body{background:#1c1c24;display:flex;justify-content:center;align-items:center;m
 
 
 .down{transform:translateY(2px);filter:brightness(.8)}
+
+/* encore / clap button: centered on the console, below the D-pad/A row */
+.encore{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px}
+.clap{width:76px;height:76px;border-radius:50%;border:0;padding:0;font-size:38px;line-height:1;background:#f2b632;
+  box-shadow:inset -3px -3px 0 rgba(0,0,0,.2),0 4px 0 #a87612;transition:transform .05s}
+.clap.down{transform:translateY(3px);box-shadow:inset -3px -3px 0 rgba(0,0,0,.2),0 1px 0 #a87612;filter:none}
+.encore-label{font-size:8px;color:#3a3b78;letter-spacing:1px}
+.pops{position:absolute;left:50%;top:18px;width:0;height:0;pointer-events:none}
+.pop{position:absolute;left:0;top:0;font-size:24px;animation:rise .8s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translate(var(--dx),0)}to{opacity:0;transform:translate(var(--dx),-90px) scale(1.3)}}
 </style>
 </head>
 <body>
@@ -103,6 +113,12 @@ body{background:#1c1c24;display:flex;justify-content:center;align-items:center;m
       <button class="round" data-key="a" aria-label="Vote"></button>A
     </div>
   </div>
+
+  <section class="encore">
+    <div class="pops" id="clapPops" aria-hidden="true"></div>
+    <button class="clap" id="clap" aria-label="Clap for an encore">&#128079;</button>
+    <div class="encore-label">ENCORE!</div>
+  </section>
 </main>
 
 <script src="client_code.js"></script>

@@ -2,7 +2,7 @@
 // API base: ?api=https://example.com overrides; file:// falls back to local server; otherwise same origin as the page.
 const params = new URLSearchParams(location.search);
 const API_URL = (params.get("api") ||
-    (location.protocol === "file:" ? "http://167.172.193.63:8888" : location.origin)).replace(/\/?$/, "/");
+    (location.protocol === "file:" ? "http://127.0.0.1:8888" : location.origin)).replace(/\/?$/, "/");
 
 // Ask "A to confirm" before a vote is sent (votes are locked in, so taps shouldn't be accidents).
 const CONFIRM_VOTE = true;
@@ -230,6 +230,47 @@ document.addEventListener("keydown", e => {
     const map = { ArrowLeft: "left", ArrowRight: "right", Enter: "a", " ": "a" };
     if (map[e.key]) { e.preventDefault(); handleKey(map[e.key]); }
 });
+
+// ---------- encore (clap) ----------
+// Each tap sends one POST to /encore, fire-and-forget so you can spam it.
+// Body mirrors submit_vote so the endpoint can reuse the same model (extra fields are ignored by pydantic).
+const clapBtn = $("clap"), clapPops = $("clapPops");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let encoreWarned = false;
+
+function sendClap() {
+    fetch(API_URL + "encore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_num: state.session ?? 0, vote: "encore", voter_id: voterId }),
+    }).then(r => {
+        if (!r.ok && !encoreWarned) { encoreWarned = true; console.warn("Encore endpoint returned", r.status); }
+    }).catch(err => {
+        if (!encoreWarned) { encoreWarned = true; console.error("Encore request failed:", err); }
+    });
+}
+
+function popClap() {
+    if (reduceMotion || clapPops.childElementCount > 20) return;
+    const s = document.createElement("span");
+    s.className = "pop";
+    s.textContent = "\u{1F44F}";
+    s.style.setProperty("--dx", (Math.random() * 90 - 45) + "px");
+    s.addEventListener("animationend", () => s.remove());
+    clapPops.appendChild(s);
+}
+
+function clap() {
+    sendClap();
+    popClap();
+    if (navigator.vibrate) navigator.vibrate(8);
+}
+
+clapBtn.addEventListener("pointerdown", e => { e.preventDefault(); clapBtn.classList.add("down"); clap(); });
+["pointerup", "pointerleave", "pointercancel"].forEach(ev =>
+    clapBtn.addEventListener(ev, () => clapBtn.classList.remove("down")));
+clapBtn.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("keydown", e => { if (e.key === "c") clap(); });   // desktop testing
 
 // ---------- live updates ----------
 const events = new EventSource(API_URL + "events");
