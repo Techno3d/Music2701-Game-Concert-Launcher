@@ -2,7 +2,7 @@
 // API base: ?api=https://example.com overrides; file:// falls back to local server; otherwise same origin as the page.
 const params = new URLSearchParams(location.search);
 const API_URL = (params.get("api") ||
-    (location.protocol === "file:" ? "http://127.0.0.1:8888" : location.origin)).replace(/\/?$/, "/");
+    (location.protocol === "file:" ? "http://167.172.193.63:8888" : location.origin)).replace(/\/?$/, "/");
 
 // Ask "A to confirm" before a vote is sent (votes are locked in, so taps shouldn't be accidents).
 const CONFIRM_VOTE = true;

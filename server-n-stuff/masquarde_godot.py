@@ -1,12 +1,12 @@
 import socket
 import json
 
-HOST = "127.0.0.1"  # The server's hostname or IP address
+HOST = "167.172.193.63"  # The server's hostname or IP address
 PORT = 8071  # The port used by the server
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     s.connect((HOST, PORT))
-    package = json.dumps({"command" : "start status", "group_elements" : ["X","Y","Z"], "candidates" : ["X"]})
+    package = json.dumps({"command" : "Getting status", "group_elements" : ["X","Y","Z"], "candidates" : ["X"]})
     s.sendall(package.encode())
     data = s.recv(1024)
 
