@@ -73,11 +73,12 @@ func vote_grab_most(data):
 	if is_voting:
 		var json_data: Dictionary = JSON.parse_string(data)
 		var names := json_data.keys()
-		var total_votes := 0
+		var total_votes := 0.0
 		for key in json_data.keys():
 			total_votes += json_data[key]
 		for card: GameCard in hacky_cards_to_be_collected:
-			card.people_in_attendance = total_votes
+			print(total_votes)
+			card.people_in_attendance = max(1., total_votes)
 		names.sort_custom(func(a: String, b: String):
 			return json_data[a] > json_data[b]
 		)
