@@ -26,9 +26,10 @@ func _ready() -> void:
 	card_back.hide()
 	progress.max_value = threshold
 	BackendServer.data.connect(func(data):
+		var parsed_data = JSON.parse_string(data)
 		particles.restart()
 		if !already_secret_shown:
-			votes = data["votes"]
+			votes = parsed_data["votes"]
 			progress.value = votes
 			if votes > threshold:
 				break_the_credits()

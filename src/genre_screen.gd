@@ -12,6 +12,7 @@ var all_cards_collected := false
 var time := 0.0
 
 signal all_collected()
+signal pause_music()
 
 func is_all_collected():
 	var collected := true
@@ -32,6 +33,7 @@ func _ready() -> void:
 			cards.append(node)
 			var idx = cards_collected.size() - 1
 			(node as GameCard).collected.connect(func():
+				pause_music.emit()
 				if cards_collected[idx] == false:
 					num_collected += 1
 					collected_lbl.text = "(%d/%d)" % [num_collected, cards_collected.size()]

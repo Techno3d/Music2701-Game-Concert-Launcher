@@ -13,15 +13,16 @@ func _ready() -> void:
 	start_sfx.finished.connect(get_tree().change_scene_to_packed.bind(selector_scene))
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey or event is InputEventJoypadButton:
+	if event is InputEventKey or event is InputEventJoypadButton and !moving_on:
 		moving_on = true
 		select_thing.show()
 		var tween := create_tween()
 		tween.set_trans(Tween.TRANS_CUBIC)
 		tween.set_ease(Tween.EASE_OUT)
 		tween.tween_property(press_start, "position", Vector2(-165.0, -50), 0.5)
+		if !start_sfx.playing:
+			start_sfx.play()
 		await tween.finished
-		start_sfx.play()
 		
 
 func _process(delta: float) -> void:

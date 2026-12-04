@@ -1,5 +1,7 @@
 extends Control
 
+@onready var music: AudioStreamPlayer = $Music
+
 @onready var main_label_pivot: Control = $Pivot
 var time := 0.
 
@@ -33,6 +35,9 @@ func _ready() -> void:
 			if all_cards:
 				get_tree().change_scene_to_packed(fake_credits)
 		)
+		selector.pause_music.connect(func():
+			music.stream_paused = true
+		)
 		add_child(selector)
 	move_selector.setup(selector_list, 0, size.x)
 	move_selector.grab_focus()
@@ -45,6 +50,8 @@ func _ready() -> void:
 	voting_layer.hide()
 	
 func _input(event: InputEvent) -> void:
+	if Input.is_action_just_released_by_event("start_music", event):
+		music.stream_paused = !music.stream_paused
 	if Input.is_action_just_released_by_event("start_voting", event):
 		print("we voting")
 		var cards_to_be_collected: Array[GameCard] = []

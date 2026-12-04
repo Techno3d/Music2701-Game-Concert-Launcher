@@ -13,6 +13,9 @@ var status := 0
 @export var host: String = "167.172.193.63"
 @export var port: int = 8071
 
+func _ready() -> void:
+	_connect_to_socket()
+
 func _connect_to_socket():
 	var new_status = stream.connect_to_host(host, port)
 	if new_status != OK:

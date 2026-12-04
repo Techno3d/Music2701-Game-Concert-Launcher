@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" uid="uid://cs2fxhcc58mwc" path="res://resources/swipe_sound_by_u_r9am5j3c5j.mp3" id="8_71e8h"]
 [ext_resource type="Texture2D" uid="uid://dlutcwo0hio15" path="res://resources/test_qr.png" id="8_n7q7y"]
 [ext_resource type="Script" uid="uid://d2npqi61s76px" path="res://src/vote_time_shade.gd" id="9_b0sqd"]
+[ext_resource type="AudioStream" uid="uid://dx3rovxyswcpv" path="res://resources/papas_pizzeria_title_selector.mp3" id="11_qpyce"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7svuk"]
 font = ExtResource("5_vfsr3")
@@ -258,7 +259,7 @@ autoplay = &"Arrow Suggest"
 
 [node name="SwipeSFX" type="AudioStreamPlayer" parent="CanvasLayer/MoveSelector" unique_id=1952564782]
 stream = ExtResource("8_71e8h")
-volume_db = 2.0
+volume_db = 4.0
 
 [node name="VotingLayer" type="CanvasLayer" parent="." unique_id=288910520]
 
@@ -338,3 +339,7 @@ text = "Vote on the next game!
 Check Your Phone"
 label_settings = SubResource("LabelSettings_thpgf")
 horizontal_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1561793296]
+stream = ExtResource("11_qpyce")
+autoplay = true
