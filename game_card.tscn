@@ -103,7 +103,7 @@ size_flags_vertical = 3
 color = Color(0.25565878, 0.25565878, 0.25565878, 1)
 
 [node name="GameNameLabel" type="Label" parent="Card/MarginContainer/VBoxContainer/ColorRect" unique_id=1309240893]
-custom_maximum_size = Vector2(-1, 228)
+custom_maximum_size = Vector2(228, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
