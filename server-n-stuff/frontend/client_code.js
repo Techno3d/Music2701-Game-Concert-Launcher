@@ -20,7 +20,7 @@ const OPTION_IMAGES = {
     "Rhythm Builder": "assets/Rhythm Builder.png",
     "Rhythm Remix": "assets/Rhythm Remix.png",
     "Rooftop Smash": "assets/Rooftop Smash.png",
-    "Santas Minecraft Ride": "assets/Santas Minecraft Ride.png",
+    "Santas Minecart Ride": "assets/Santas Minecart Ride.png",
 };
 
 // ---------- identity ----------

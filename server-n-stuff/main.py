@@ -56,7 +56,6 @@ def process_websocket_commands(data,server):
     match command:
         case "start voting":
             group_elements = jsoned_msg["group_elements"]
-            group_elements = [1,2,3]
             candidates = jsoned_msg["candidates"]
 
             server.all_group_options = group_elements
