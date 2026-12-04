@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dd5mvl5i73fr0"
-path="res://.godot/imported/4.png-d183936889271448205745f6786b49e3.ctex"
+uid="uid://de1yf6voxwif3"
+path="res://.godot/imported/Geometry Dash Advanced.png-270c964d8e0f5b60c1ff6564577bd483.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/frontend/assets/4.png"
-dest_files=["res://.godot/imported/4.png-d183936889271448205745f6786b49e3.ctex"]
+source_file="res://server-n-stuff/game_pictures/Geometry Dash Advanced.png"
+dest_files=["res://.godot/imported/Geometry Dash Advanced.png-270c964d8e0f5b60c1ff6564577bd483.ctex"]
 
 [params]
 

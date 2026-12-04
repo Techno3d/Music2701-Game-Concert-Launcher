@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bo1y08difsp47"
-path="res://.godot/imported/1.png-a4b63e19edfd5f539f2ca454a6d75384.ctex"
+uid="uid://ber6tb7347gt2"
+path="res://.godot/imported/Rhythm Builder.png-866f2aa70dcd797d83a7ea57c94ee5c9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/frontend/assets/1.png"
-dest_files=["res://.godot/imported/1.png-a4b63e19edfd5f539f2ca454a6d75384.ctex"]
+source_file="res://server-n-stuff/game_pictures/Rhythm Builder.png"
+dest_files=["res://.godot/imported/Rhythm Builder.png-866f2aa70dcd797d83a7ea57c94ee5c9.ctex"]
 
 [params]
 

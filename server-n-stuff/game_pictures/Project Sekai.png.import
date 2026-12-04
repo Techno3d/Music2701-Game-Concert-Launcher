@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccskwo6pv15pj"
-path="res://.godot/imported/Zelda.png-a956bdd74d14976d7b15122417f68e60.ctex"
+uid="uid://413tjh6oiofa"
+path="res://.godot/imported/Project Sekai.png-81b38940dfa805aa024c9de8cc7c9447.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/game_pictures/Zelda.png"
-dest_files=["res://.godot/imported/Zelda.png-a956bdd74d14976d7b15122417f68e60.ctex"]
+source_file="res://server-n-stuff/game_pictures/Project Sekai.png"
+dest_files=["res://.godot/imported/Project Sekai.png-81b38940dfa805aa024c9de8cc7c9447.ctex"]
 
 [params]
 

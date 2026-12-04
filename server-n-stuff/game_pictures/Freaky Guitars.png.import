@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx5uufjshyhpi"
-path="res://.godot/imported/RooftopSmash.png-56af9b94e9af1c6d9a9d83d112455e91.ctex"
+uid="uid://bgmdahc3xrsh8"
+path="res://.godot/imported/Freaky Guitars.png-38cb45e05008841c8b066732b736f03a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/game_pictures/RooftopSmash.png"
-dest_files=["res://.godot/imported/RooftopSmash.png-56af9b94e9af1c6d9a9d83d112455e91.ctex"]
+source_file="res://server-n-stuff/game_pictures/Freaky Guitars.png"
+dest_files=["res://.godot/imported/Freaky Guitars.png-38cb45e05008841c8b066732b736f03a.ctex"]
 
 [params]
 

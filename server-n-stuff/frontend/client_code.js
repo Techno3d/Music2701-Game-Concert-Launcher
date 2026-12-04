@@ -10,10 +10,17 @@ const CONFIRM_VOTE = true;
 // Option name (as sent in all_options) -> image. Replace these paths when the final art arrives.
 // Any option without an entry (or with a broken image) gets a generated colour card showing its name.
 const OPTION_IMAGES = {
-    "1": "assets/1.png",
-    "2": "assets/2.png",
-    "3": "assets/3.png",
-    "4": "assets/4.png",
+    "Acapella of Time": "assets/Acapella of Time.png",
+    "Dolphin Shoals Remixed": "assets/Dolphin Shoals Remixed.png",
+    "Flutennis": "assets/Flutennis.png",
+    "Freaky Guitars": "assets/Freaky Guitars.png",
+    "Geometry Dash Advanced": "assets/Geometry Dash Advanced.png",
+    "JRPG Melody": "assets/JRPG Melody.png",
+    "Project Sekai": "assets/Project Sekai.png",
+    "Rhythm Builder": "assets/Rhythm Builder.png",
+    "Rhythm Remix": "assets/Rhythm Remix.png",
+    "Rooftop Smash": "assets/Rooftop Smash.png",
+    "Santas Minecraft Ride": "assets/Santas Minecraft Ride.png",
 };
 
 // ---------- identity ----------

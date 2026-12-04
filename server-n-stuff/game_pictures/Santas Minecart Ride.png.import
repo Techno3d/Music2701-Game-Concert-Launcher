@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwrprfuh71uxn"
-path="res://.godot/imported/ProjectSekai.png-dd5185c6a37ae3b8f10c1fe11741f3bf.ctex"
+uid="uid://brhuq0pchhom7"
+path="res://.godot/imported/Santas Minecart Ride.png-5f6fe44acd3a4be33eeb043e16210549.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/game_pictures/ProjectSekai.png"
-dest_files=["res://.godot/imported/ProjectSekai.png-dd5185c6a37ae3b8f10c1fe11741f3bf.ctex"]
+source_file="res://server-n-stuff/game_pictures/Santas Minecart Ride.png"
+dest_files=["res://.godot/imported/Santas Minecart Ride.png-5f6fe44acd3a4be33eeb043e16210549.ctex"]
 
 [params]
 

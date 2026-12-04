@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7vva3sc4f84q"
-path="res://.godot/imported/FreakyGuitars.png-dd18c31aa500f45f488f5fab5ee3ffb2.ctex"
+uid="uid://bfnp20wr4a4in"
+path="res://.godot/imported/Acapella of Time.png-a085d45dbc17de635ad2f5e15e410c25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/game_pictures/FreakyGuitars.png"
-dest_files=["res://.godot/imported/FreakyGuitars.png-dd18c31aa500f45f488f5fab5ee3ffb2.ctex"]
+source_file="res://server-n-stuff/game_pictures/Acapella of Time.png"
+dest_files=["res://.godot/imported/Acapella of Time.png-a085d45dbc17de635ad2f5e15e410c25.ctex"]
 
 [params]
 

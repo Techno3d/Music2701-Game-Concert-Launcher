@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs2rwtqmx7ma4"
-path="res://.godot/imported/GeometryDash.png-ad660e4528da9afd37d7b81077d3fce6.ctex"
+uid="uid://gaft2bynr776"
+path="res://.godot/imported/Rooftop Smash.png-29787f1dc071490392df92444f5b27af.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/game_pictures/GeometryDash.png"
-dest_files=["res://.godot/imported/GeometryDash.png-ad660e4528da9afd37d7b81077d3fce6.ctex"]
+source_file="res://server-n-stuff/game_pictures/Rooftop Smash.png"
+dest_files=["res://.godot/imported/Rooftop Smash.png-29787f1dc071490392df92444f5b27af.ctex"]
 
 [params]
 

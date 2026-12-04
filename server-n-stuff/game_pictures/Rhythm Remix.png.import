@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6d0nsv1pcnl5"
-path="res://.godot/imported/Noteblocks.png-1678e7d8933957d04a19253f63116ba0.ctex"
+uid="uid://20jbbmlq0ngo"
+path="res://.godot/imported/Rhythm Remix.png-1390da4252b03a56cb142d633acdd1bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/game_pictures/Noteblocks.png"
-dest_files=["res://.godot/imported/Noteblocks.png-1678e7d8933957d04a19253f63116ba0.ctex"]
+source_file="res://server-n-stuff/game_pictures/Rhythm Remix.png"
+dest_files=["res://.godot/imported/Rhythm Remix.png-1390da4252b03a56cb142d633acdd1bb.ctex"]
 
 [params]
 

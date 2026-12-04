@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjipgpsldk0qa"
-path="res://.godot/imported/RhythmBuilder.png-a5e5f6043475771cf0c80e0a3ec7307b.ctex"
+uid="uid://b0taupefmcfk0"
+path="res://.godot/imported/JRPG Melody.png-7e979da9deadd3512c2a195d54c37040.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/game_pictures/RhythmBuilder.png"
-dest_files=["res://.godot/imported/RhythmBuilder.png-a5e5f6043475771cf0c80e0a3ec7307b.ctex"]
+source_file="res://server-n-stuff/game_pictures/JRPG Melody.png"
+dest_files=["res://.godot/imported/JRPG Melody.png-7e979da9deadd3512c2a195d54c37040.ctex"]
 
 [params]
 
