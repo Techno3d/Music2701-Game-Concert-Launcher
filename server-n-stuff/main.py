@@ -10,6 +10,8 @@ import requests
 import uvicorn
 import socket, socketserver
 import threading
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
 
 SOCKET_HOST = "127.0.0.1"
 SOCKET_PORT = 8071
@@ -22,6 +24,8 @@ def launch_api(server):
     server.client_queues = queues
     app.state.event_hub = queues
     app.include_router(server.construct_api_routes())
+    frontend_dir = Path(__file__).resolve().parent / "frontend"
+    app.mount("/", StaticFiles(directory=frontend_dir), name="frontend")
 
     print("stated server adr: ",requests.get('https://api.ipify.org').content.decode('utf8'))
 

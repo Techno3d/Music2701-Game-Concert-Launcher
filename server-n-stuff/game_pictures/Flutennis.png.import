@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mup5v1s323h6"
-path="res://.godot/imported/GeometryDashAdvanced.png-2fbf5577bcd3d7938f3ec1e7821051ac.ctex"
+uid="uid://dr1nedekhg53b"
+path="res://.godot/imported/Flutennis.png-3555662927e8fbdb06eac62254390f17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/GeometryDashAdvanced.png"
-dest_files=["res://.godot/imported/GeometryDashAdvanced.png-2fbf5577bcd3d7938f3ec1e7821051ac.ctex"]
+source_file="res://server-n-stuff/game_pictures/Flutennis.png"
+dest_files=["res://.godot/imported/Flutennis.png-3555662927e8fbdb06eac62254390f17.ctex"]
 
 [params]
 

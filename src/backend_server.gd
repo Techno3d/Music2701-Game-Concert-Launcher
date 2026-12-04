@@ -10,7 +10,7 @@ signal error()
 
 var stream: StreamPeerTCP = StreamPeerTCP.new()
 var status := 0
-@export var host: String = "127.0.0.1"
+@export var host: String = "167.172.193.63"
 @export var port: int = 8071
 
 func _connect_to_socket():

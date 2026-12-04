@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://syjfcid1nf2"
-path="res://.godot/imported/4.png-f4f54491f98462da3c5bdb835b2ef050.ctex"
+uid="uid://4vw1sclhydfa"
+path="res://.godot/imported/DolphinShoals.png-6e3a7f561f81286815ac3e806b9f1ee1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://server-n-stuff/game_pictures/4.png"
-dest_files=["res://.godot/imported/4.png-f4f54491f98462da3c5bdb835b2ef050.ctex"]
+source_file="res://server-n-stuff/game_pictures/DolphinShoals.png"
+dest_files=["res://.godot/imported/DolphinShoals.png-6e3a7f561f81286815ac3e806b9f1ee1.ctex"]
 
 [params]
 

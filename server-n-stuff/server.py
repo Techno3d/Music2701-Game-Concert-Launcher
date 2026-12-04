@@ -2,10 +2,11 @@ import asyncio
 import json
 
 from fastapi import FastAPI,APIRouter, Depends, status, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 import structs
 from fastapi.middleware.cors import CORSMiddleware
 from collections import Counter
+from pathlib import Path
 
 
 # players vote on selection 
@@ -42,6 +43,11 @@ class Server():
         self.votes = Counter()
 
     def construct_api_routes(self):
+        @self.app_router.get("/", status_code=status.HTTP_200_OK)
+        async def index():
+            frontend_dir = Path(__file__).resolve().parent / "frontend"
+            return FileResponse(frontend_dir / "client.html")
+
         @self.app_router.post("/submit_vote", status_code=status.HTTP_200_OK)
         async def submit_vote(data: structs.Vote):
             print("got this from incoming vote:",data.vote)

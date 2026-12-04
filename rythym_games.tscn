@@ -8,7 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://bg18r11emhrik" path="res://resources/RhythmRemix.png" id="3_stjwn"]
 [ext_resource type="Texture2D" uid="uid://bchvf66di0thd" path="res://resources/steamdeck_dpad.png" id="3_xrtv2"]
 [ext_resource type="Texture2D" uid="uid://byhf7wmi212f7" path="res://resources/spacer.png" id="4_pmq60"]
-[ext_resource type="Texture2D" uid="uid://mup5v1s323h6" path="res://resources/GeometryDashAdvanced.png" id="5_8ody2"]
+[ext_resource type="Texture2D" uid="uid://cvm7yjdkqdn05" path="res://resources/GeometryDash.png" id="9_pd350"]
+[ext_resource type="Texture2D" uid="uid://bk3exhk8v4bsq" path="res://resources/FreakyGuitars.png" id="10_4kxoh"]
+[ext_resource type="Texture2D" uid="uid://bi70n87gdtj6" path="res://resources/ProjectSekai.png" id="11_2ucd8"]
+[ext_resource type="Texture2D" uid="uid://bvrt4l254xiqi" path="res://resources/RhythmBuilder.png" id="12_pd350"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxoh"]
 shader = ExtResource("2_pd350")
@@ -164,7 +167,7 @@ focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../RhythmRemix")
 focus_neighbor_bottom = NodePath("../../Container/RhythmBuilder")
 game_name = "Geometry Dash Advanced"
-texture = ExtResource("5_8ody2")
+texture = ExtResource("9_pd350")
 change_scene_request = SubResource("Resource_j01if")
 
 [node name="FreakyGuitars" parent="CardContainer" unique_id=1730848848 instance=ExtResource("1_afa4q")]
@@ -175,6 +178,7 @@ focus_neighbor_top = NodePath("../../Container/RhythmBuilder")
 focus_neighbor_right = NodePath("../SekaiCard")
 focus_neighbor_bottom = NodePath("../RhythmRemix")
 game_name = "Freaky Guitars"
+texture = ExtResource("10_4kxoh")
 change_scene_request = SubResource("Resource_thpgf")
 
 [node name="SekaiCard" parent="CardContainer" unique_id=487883578 instance=ExtResource("1_afa4q")]
@@ -185,6 +189,7 @@ focus_neighbor_top = NodePath("../../Container/RhythmBuilder")
 focus_neighbor_right = NodePath("../FreakyGuitars")
 focus_neighbor_bottom = NodePath("../GDGBACard")
 game_name = "Project Sekai"
+texture = ExtResource("11_2ucd8")
 change_scene_request = SubResource("Resource_stjwn")
 
 [node name="Container" type="HBoxContainer" parent="." unique_id=1029704271]
@@ -209,4 +214,5 @@ offset_transform_enabled = true
 focus_neighbor_top = NodePath("../../CardContainer/RhythmRemix")
 focus_neighbor_bottom = NodePath("../../CardContainer/FreakyGuitars")
 game_name = "Rhythm Builder"
+texture = ExtResource("12_pd350")
 change_scene_request = SubResource("Resource_5qtyt")

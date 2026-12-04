@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://byhf7wmi212f7" path="res://resources/spacer.png" id="4_gvxk5"]
 [ext_resource type="Texture2D" uid="uid://3tpgstyv08fx" path="res://resources/Noteblocks.png" id="4_xttew"]
 [ext_resource type="Texture2D" uid="uid://1sn8ga6y5mxh" path="res://resources/RooftopSmash.png" id="7_op7hi"]
+[ext_resource type="Texture2D" uid="uid://bvymg3muvto81" path="res://resources/Flutennis.png" id="9_gvxk5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8jpir"]
 shader = ExtResource("2_bs47x")
@@ -145,6 +146,7 @@ focus_neighbor_left = NodePath("../RooftopSmash")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../NoteBlockCard")
 game_name = "Flutennis"
+texture = ExtResource("9_gvxk5")
 change_scene_request = SubResource("Resource_iop10")
 
 [node name="NoteBlockCard" parent="CardContainer" unique_id=930951584 instance=ExtResource("2_y2dae")]

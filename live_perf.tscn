@@ -6,10 +6,10 @@
 [ext_resource type="Shader" uid="uid://ukp6uq8ufujq" path="res://moves_shader.gdshader" id="2_lellx"]
 [ext_resource type="Texture2D" uid="uid://3416ytbv1sx4" path="res://resources/music_note_white.png" id="3_0fj3g"]
 [ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="3_2fdmf"]
-[ext_resource type="Texture2D" uid="uid://1sn8ga6y5mxh" path="res://resources/RooftopSmash.png" id="3_sxgm5"]
 [ext_resource type="Texture2D" uid="uid://djvkcvjuhiypo" path="res://resources/JRPGMedley.png" id="4_en5ip"]
-[ext_resource type="Texture2D" uid="uid://b6ul53egcytig" path="res://resources/ZeldaAcapella.png" id="4_iop10"]
 [ext_resource type="Texture2D" uid="uid://byhf7wmi212f7" path="res://resources/spacer.png" id="4_rmtiu"]
+[ext_resource type="Texture2D" uid="uid://c1lyrhwvria7i" path="res://resources/DolphinShoals.png" id="7_lellx"]
+[ext_resource type="Texture2D" uid="uid://7yqhvmog7ntc" path="res://resources/Zelda.png" id="9_lellx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jowt0"]
 shader = ExtResource("2_lellx")
@@ -137,7 +137,7 @@ focus_neighbor_left = NodePath("../JRPGMedley")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../FrenchHornCard")
 game_name = "Dolphin Shoals Remixed"
-texture = ExtResource("3_sxgm5")
+texture = ExtResource("7_lellx")
 change_scene_request = SubResource("Resource_opdc7")
 
 [node name="FrenchHornCard" parent="CardContainer" unique_id=987252293 instance=ExtResource("1_pu7dv")]
@@ -147,7 +147,7 @@ focus_neighbor_left = NodePath("../DolphinShoals")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../JRPGMedley")
 game_name = "Acapella of Time"
-texture = ExtResource("4_iop10")
+texture = ExtResource("9_lellx")
 change_scene_request = SubResource("Resource_2fdmf")
 
 [node name="JRPGMedley" parent="CardContainer" unique_id=918612297 instance=ExtResource("1_pu7dv")]

@@ -13,10 +13,12 @@ func _ready() -> void:
 	connect_bttn.pressed.connect(func():
 		ObsWebsocket.password = password.text
 		ObsWebsocket.establish_connection()
-		if !port.text.is_empty():
-			BackendServer.port = port.text.to_int()
-		if !host.text.is_empty():
-			BackendServer.host = host.text
+		# if !port.text.is_empty():
+		# 	BackendServer.port = port.text.to_int()
+		# 	print("port is ", port.text.to_int())
+		# if !host.text.is_empty():
+		# 	BackendServer.host = host.text
+		# 	print("host is ", host.text)
 		BackendServer.start_connect()
 	)
 	BackendServer.connected.connect(connected_lbl_server.show)
