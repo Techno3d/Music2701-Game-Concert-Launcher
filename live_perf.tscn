@@ -3,10 +3,28 @@
 [ext_resource type="Script" uid="uid://xdofyp87sqac" path="res://src/genre_screen.gd" id="1_0ex7h"]
 [ext_resource type="PackedScene" uid="uid://de4xfx5x8tjo3" path="res://game_card.tscn" id="1_pu7dv"]
 [ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_4cw5t"]
+[ext_resource type="Shader" uid="uid://ukp6uq8ufujq" path="res://moves_shader.gdshader" id="2_lellx"]
+[ext_resource type="Texture2D" uid="uid://3416ytbv1sx4" path="res://resources/music_note_white.png" id="3_0fj3g"]
 [ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="3_2fdmf"]
 [ext_resource type="Texture2D" uid="uid://1sn8ga6y5mxh" path="res://resources/RooftopSmash.png" id="3_sxgm5"]
 [ext_resource type="Texture2D" uid="uid://djvkcvjuhiypo" path="res://resources/JRPGMedley.png" id="4_en5ip"]
 [ext_resource type="Texture2D" uid="uid://b6ul53egcytig" path="res://resources/ZeldaAcapella.png" id="4_iop10"]
+[ext_resource type="Texture2D" uid="uid://byhf7wmi212f7" path="res://resources/spacer.png" id="4_rmtiu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jowt0"]
+shader = ExtResource("2_lellx")
+shader_parameter/textures = Array[Texture2D]([ExtResource("3_0fj3g"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("3_0fj3g"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("3_0fj3g"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu"), ExtResource("4_rmtiu")])
+shader_parameter/counts = Vector2(30, 25)
+shader_parameter/angle_deg = 0.0
+shader_parameter/scale = 0.05
+shader_parameter/move_dir = Vector2(0, -1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lellx"]
+bg_color = Color(0.5294118, 0.29803923, 0.52156866, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_0ex7h"]
 font = ExtResource("2_4cw5t")
@@ -50,6 +68,23 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.53, 0.2968, 0.52222663, 1)
+
+[node name="TextureRect" type="ColorRect" parent="." unique_id=465979407]
+material = SubResource("ShaderMaterial_jowt0")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1639047583]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 518.0
+offset_bottom = 51.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lellx")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1117656502]
 layout_mode = 1
@@ -97,6 +132,7 @@ theme_override_constants/separation = 150
 
 [node name="RooftopSmash" parent="CardContainer" unique_id=1078940829 instance=ExtResource("1_pu7dv")]
 layout_mode = 2
+offset_transform_enabled = true
 focus_neighbor_left = NodePath("../JRPGMedley")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../FrenchHornCard")
@@ -106,6 +142,7 @@ change_scene_request = SubResource("Resource_opdc7")
 
 [node name="FrenchHornCard" parent="CardContainer" unique_id=987252293 instance=ExtResource("1_pu7dv")]
 layout_mode = 2
+offset_transform_enabled = true
 focus_neighbor_left = NodePath("../RooftopSmash")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../JRPGMedley")
@@ -115,6 +152,7 @@ change_scene_request = SubResource("Resource_2fdmf")
 
 [node name="JRPGMedley" parent="CardContainer" unique_id=918612297 instance=ExtResource("1_pu7dv")]
 layout_mode = 2
+offset_transform_enabled = true
 focus_neighbor_left = NodePath("../FrenchHornCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../RooftopSmash")

@@ -74,10 +74,29 @@ func poll_status():
 	print("am i doing")
 	var request = JSON.stringify({"command": "get status"})
 	if !_send(request):
-		print("failed to send get result")
+		print("failed to send poll status")
 
 # Will end the vote on server side.
 func get_result():
 	var request = JSON.stringify({"command": "get result"})
 	if !_send(request):
 		print("failed to send get result")
+
+# start a vote with certain candidates
+func start_encore():
+	var request = JSON.stringify({"command": "start encore"})
+	if !_send(request):
+		print("failed to send encore start")
+
+# poll status
+func poll_encore_status():
+	print("am i doing")
+	var request = JSON.stringify({"command": "get encore status"})
+	if !_send(request):
+		print("failed to send poll encore status")
+
+# Will end the vote on server side.
+func get_encore_result():
+	var request = JSON.stringify({"command": "get encore result"})
+	if !_send(request):
+		print("failed to send get encore result")

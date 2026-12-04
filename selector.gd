@@ -1,5 +1,8 @@
 extends Control
 
+@onready var main_label_pivot: Control = $Pivot
+var time := 0.
+
 @export var selector_categories: Array[PackedScene]
 @onready var move_selector: MoveSelector = $CanvasLayer/MoveSelector
 var selector_list: Array[GenreScreen] = []
@@ -8,8 +11,10 @@ var selector_list: Array[GenreScreen] = []
 @onready var timer_label: Label = $VotingLayer/MarginContainer/PanelContainer/TimerLabel
 @onready var label_update_timer: Timer = $VotingLayer/MarginContainer/TimerLabelUpdate
 @onready var vote_shade: PanelContainer = $VotingLayer/VoteTimeShade
+var fake_credits: PackedScene = preload("res://fake_credits.tscn")
 var curr_timer: SceneTreeTimer
 var hacky_cards_to_be_collected
+var is_voting := false
 
 func _ready() -> void:
 	var selector_size = selector_categories.size()
@@ -20,6 +25,11 @@ func _ready() -> void:
 		selector.focus_neighbor_top = move_selector.get_path()
 		selector.focus_next = move_selector.get_path()
 		selector_list.append(selector)
+		selector.all_collected.connect(func():
+			for screen in selector_list:
+				if screen.all_cards_collected:
+					get_tree().change_scene_to_packed(fake_credits)
+		)
 		add_child(selector)
 	move_selector.setup(selector_list, 0, size.x)
 	move_selector.grab_focus()
@@ -28,6 +38,7 @@ func _ready() -> void:
 		BackendServer.poll_status()
 	)
 	BackendServer.data.connect(SignalBus.updated_percentages.emit)
+	BackendServer.data.connect(vote_grab_most)
 	voting_layer.hide()
 	
 func _input(event: InputEvent) -> void:
@@ -48,7 +59,19 @@ func _input(event: InputEvent) -> void:
 		else:
 			print("everything already selected !")
 
+func vote_grab_most(data):
+	if is_voting:
+		var json_data: Dictionary = JSON.parse_string(data)
+		var names := json_data.keys()
+		names.sort_custom(func(a: String, b: String):
+			return json_data[a] > json_data[b]
+		)
+		var card_idx = hacky_cards_to_be_collected.find_custom(func(x: GameCard): return x.game_name == names[0])
+		hacky_cards_to_be_collected[card_idx].grab_focus()
+
+
 func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]):
+	is_voting = true
 	if BackendServer.data.is_connected(process_winner):
 		BackendServer.data.disconnect(process_winner)
 	grab_focus()
@@ -57,6 +80,7 @@ func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]
 	await get_tree().create_timer(2).timeout
 	vote_shade.hide()
 	
+	hacky_cards_to_be_collected = cards_to_be_collected
 	var timer = get_tree().create_timer(30)
 	curr_timer = timer
 	var card_names: Array = cards.map(func(x: GameCard): return x.game_name)
@@ -65,7 +89,7 @@ func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]
 	label_update_timer.start()
 	SignalBus.vote_started.emit()
 	timer.timeout.connect(func():
-		hacky_cards_to_be_collected = cards_to_be_collected
+		is_voting = false
 		label_update_timer.stop()
 		voting_layer.hide()
 		timer_label.text = "Time Left To Vote: 30"
@@ -86,3 +110,7 @@ func process_winner(data):
 	hacky_cards_to_be_collected[card_idx].grab_focus()
 	await get_tree().create_timer(0.5).timeout
 	hacky_cards_to_be_collected[card_idx].collect()
+
+func _process(delta: float) -> void:
+	time += delta
+	main_label_pivot.rotation_degrees = 5 * sin(time)

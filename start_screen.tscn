@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://belm4ei1h38k6"]
 
 [ext_resource type="Script" uid="uid://d0uh18g121nsg" path="res://src/start_screen.gd" id="1_ncxyx"]
+[ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_pevhg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7svuk"]
+font = ExtResource("2_pevhg")
 font_size = 50
 
 [sub_resource type="LabelSettings" id="LabelSettings_5qtyt"]
 font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_thpgf"]
+font = ExtResource("2_pevhg")
+font_size = 40
 
 [sub_resource type="Animation" id="Animation_hsg2v"]
 length = 0.001
@@ -34,6 +40,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label3:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_ncxyx"]
 resource_name = "intro"
@@ -58,9 +76,21 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 1.8, 2.81),
-"transitions": PackedFloat32Array(1, 1, 1),
+"transitions": PackedFloat32Array(1, 1, 2),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label3:modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 4.606219, 6, 7.0666666, 8),
+"transitions": PackedFloat32Array(1, 1, 0.5, 1, 2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pevhg"]
@@ -127,9 +157,25 @@ label_settings = SubResource("LabelSettings_7svuk")
 [node name="Label2" type="Label" parent="ColorRect/VBoxContainer" unique_id=2140343458]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
-text = "Concert"
+text = "Presents"
 label_settings = SubResource("LabelSettings_5qtyt")
 horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=118758093]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -34.5
+offset_right = 440.0
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "The Video Game Concert"
+label_settings = SubResource("LabelSettings_thpgf")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1798658635]
 libraries/ = SubResource("AnimationLibrary_pevhg")

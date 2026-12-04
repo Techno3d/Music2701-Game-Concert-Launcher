@@ -3,9 +3,27 @@
 [ext_resource type="Script" uid="uid://xdofyp87sqac" path="res://src/genre_screen.gd" id="1_8g7tt"]
 [ext_resource type="PackedScene" uid="uid://de4xfx5x8tjo3" path="res://game_card.tscn" id="1_afa4q"]
 [ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_j01if"]
+[ext_resource type="Shader" uid="uid://ukp6uq8ufujq" path="res://moves_shader.gdshader" id="2_pd350"]
 [ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="3_jwy2o"]
 [ext_resource type="Texture2D" uid="uid://bg18r11emhrik" path="res://resources/RhythmRemix.png" id="3_stjwn"]
+[ext_resource type="Texture2D" uid="uid://bchvf66di0thd" path="res://resources/steamdeck_dpad.png" id="3_xrtv2"]
+[ext_resource type="Texture2D" uid="uid://byhf7wmi212f7" path="res://resources/spacer.png" id="4_pmq60"]
 [ext_resource type="Texture2D" uid="uid://mup5v1s323h6" path="res://resources/GeometryDashAdvanced.png" id="5_8ody2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4kxoh"]
+shader = ExtResource("2_pd350")
+shader_parameter/textures = Array[Texture2D]([ExtResource("3_xrtv2"), ExtResource("4_pmq60"), ExtResource("4_pmq60"), ExtResource("4_pmq60"), ExtResource("3_xrtv2"), ExtResource("4_pmq60"), ExtResource("4_pmq60"), ExtResource("4_pmq60"), ExtResource("3_xrtv2"), ExtResource("4_pmq60"), ExtResource("4_pmq60"), ExtResource("4_pmq60")])
+shader_parameter/counts = Vector2(30, 18)
+shader_parameter/angle_deg = 0.0
+shader_parameter/scale = 0.05
+shader_parameter/move_dir = Vector2(1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7svuk"]
+bg_color = Color(0.6117647, 0.16078432, 0.15294118, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_7svuk"]
 font = ExtResource("2_j01if")
@@ -64,6 +82,23 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.61, 0.160125, 0.1525, 1)
 
+[node name="TextureRect" type="ColorRect" parent="." unique_id=1999024553]
+material = SubResource("ShaderMaterial_4kxoh")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1306824347]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 432.0
+offset_bottom = 51.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7svuk")
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1987866532]
 layout_mode = 1
 anchors_preset = 15
@@ -89,7 +124,7 @@ label_settings = SubResource("LabelSettings_7svuk")
 [node name="Collected" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1718579858]
 layout_mode = 2
 size_flags_horizontal = 0
-text = "(0/4)"
+text = "(0/5)"
 label_settings = SubResource("LabelSettings_5qtyt")
 vertical_alignment = 2
 
@@ -112,28 +147,31 @@ columns = 2
 
 [node name="RhythmRemix" parent="CardContainer" unique_id=488997937 instance=ExtResource("1_afa4q")]
 layout_mode = 2
+offset_transform_enabled = true
 focus_neighbor_left = NodePath("../GDGBACard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../GDGBACard")
-focus_neighbor_bottom = NodePath("../../RhythmBuilder")
+focus_neighbor_bottom = NodePath("../../Container/RhythmBuilder")
 game_name = "Rhythm Remix"
 texture = ExtResource("3_stjwn")
 change_scene_request = SubResource("Resource_7svuk")
 
 [node name="GDGBACard" parent="CardContainer" unique_id=114839480 instance=ExtResource("1_afa4q")]
 layout_mode = 2
+offset_transform_enabled = true
 focus_neighbor_left = NodePath("../RhythmRemix")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../RhythmRemix")
-focus_neighbor_bottom = NodePath("../../RhythmBuilder")
+focus_neighbor_bottom = NodePath("../../Container/RhythmBuilder")
 game_name = "Geometry Dash Advanced"
 texture = ExtResource("5_8ody2")
 change_scene_request = SubResource("Resource_j01if")
 
 [node name="FreakyGuitars" parent="CardContainer" unique_id=1730848848 instance=ExtResource("1_afa4q")]
 layout_mode = 2
+offset_transform_enabled = true
 focus_neighbor_left = NodePath("../SekaiCard")
-focus_neighbor_top = NodePath("../../RhythmBuilder")
+focus_neighbor_top = NodePath("../../Container/RhythmBuilder")
 focus_neighbor_right = NodePath("../SekaiCard")
 focus_neighbor_bottom = NodePath("../RhythmRemix")
 game_name = "Freaky Guitars"
@@ -141,14 +179,15 @@ change_scene_request = SubResource("Resource_thpgf")
 
 [node name="SekaiCard" parent="CardContainer" unique_id=487883578 instance=ExtResource("1_afa4q")]
 layout_mode = 2
+offset_transform_enabled = true
 focus_neighbor_left = NodePath("../FreakyGuitars")
-focus_neighbor_top = NodePath("../../RhythmBuilder")
+focus_neighbor_top = NodePath("../../Container/RhythmBuilder")
 focus_neighbor_right = NodePath("../FreakyGuitars")
 focus_neighbor_bottom = NodePath("../GDGBACard")
 game_name = "Project Sekai"
 change_scene_request = SubResource("Resource_stjwn")
 
-[node name="RhythmBuilder" parent="." unique_id=1078940829 instance=ExtResource("1_afa4q")]
+[node name="Container" type="HBoxContainer" parent="." unique_id=1029704271]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -156,12 +195,18 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -130.0
-offset_top = -60.0
+offset_top = -69.0
 offset_right = 130.0
-offset_bottom = 115.0
+offset_bottom = 106.0
 grow_horizontal = 2
 grow_vertical = 2
-focus_neighbor_top = NodePath("../CardContainer/RhythmRemix")
-focus_neighbor_bottom = NodePath("../CardContainer/FreakyGuitars")
+
+[node name="RhythmBuilder" parent="Container" unique_id=1078940829 instance=ExtResource("1_afa4q")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+focus_neighbor_top = NodePath("../../CardContainer/RhythmRemix")
+focus_neighbor_bottom = NodePath("../../CardContainer/FreakyGuitars")
 game_name = "Rhythm Builder"
 change_scene_request = SubResource("Resource_5qtyt")

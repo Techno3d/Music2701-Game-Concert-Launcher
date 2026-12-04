@@ -1,10 +1,28 @@
 [gd_scene format=3 uid="uid://cdqclr02c7nq8"]
 
 [ext_resource type="Script" uid="uid://xdofyp87sqac" path="res://src/genre_screen.gd" id="1_xji6g"]
+[ext_resource type="Shader" uid="uid://ukp6uq8ufujq" path="res://moves_shader.gdshader" id="2_bs47x"]
 [ext_resource type="FontFile" uid="uid://dgh8bbxlr1rd5" path="res://resources/PressStart2P-Regular.ttf" id="2_m02ra"]
 [ext_resource type="PackedScene" uid="uid://de4xfx5x8tjo3" path="res://game_card.tscn" id="2_y2dae"]
+[ext_resource type="Texture2D" uid="uid://bvgnrh2urtuud" path="res://resources/pawn.png" id="3_bs47x"]
 [ext_resource type="Script" uid="uid://berbse0c5vpgv" path="res://obs_commands/set_current_program_scene.gd" id="3_y2dae"]
+[ext_resource type="Texture2D" uid="uid://byhf7wmi212f7" path="res://resources/spacer.png" id="4_gvxk5"]
 [ext_resource type="Texture2D" uid="uid://3tpgstyv08fx" path="res://resources/Noteblocks.png" id="4_xttew"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8jpir"]
+shader = ExtResource("2_bs47x")
+shader_parameter/textures = Array[Texture2D]([ExtResource("3_bs47x"), ExtResource("4_gvxk5"), ExtResource("4_gvxk5"), ExtResource("4_gvxk5"), ExtResource("3_bs47x"), ExtResource("4_gvxk5"), ExtResource("4_gvxk5"), ExtResource("4_gvxk5"), ExtResource("3_bs47x"), ExtResource("4_gvxk5"), ExtResource("4_gvxk5"), ExtResource("4_gvxk5")])
+shader_parameter/counts = Vector2(30, 18)
+shader_parameter/angle_deg = 0.0
+shader_parameter/scale = 0.05
+shader_parameter/move_dir = Vector2(-1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bs47x"]
+bg_color = Color(0.2901961, 0.44705883, 0.25490198, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_0ex7h"]
 font = ExtResource("2_m02ra")
@@ -49,6 +67,23 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.2885933, 0.44537604, 0.25591275, 1)
 
+[node name="TextureRect" type="ColorRect" parent="." unique_id=2095313439]
+material = SubResource("ShaderMaterial_8jpir")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1426771389]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = 521.0
+offset_bottom = 51.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bs47x")
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1117656502]
 layout_mode = 1
 anchors_preset = 15
@@ -67,7 +102,6 @@ theme_override_constants/separation = 10
 [node name="Title" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1320624465]
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 0
 text = "INTERACTIVE GAMES"
 label_settings = SubResource("LabelSettings_0ex7h")
 
@@ -95,6 +129,8 @@ theme_override_constants/separation = 150
 
 [node name="ChatControlCard" parent="CardContainer" unique_id=1078940829 instance=ExtResource("2_y2dae")]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1, 1)
 focus_neighbor_left = NodePath("../NoteBlockCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../Fluetennis")
@@ -103,6 +139,8 @@ change_scene_request = SubResource("Resource_en5ip")
 
 [node name="Fluetennis" parent="CardContainer" unique_id=987252293 instance=ExtResource("2_y2dae")]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1, 1)
 focus_neighbor_left = NodePath("../ChatControlCard")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../NoteBlockCard")
@@ -111,6 +149,8 @@ change_scene_request = SubResource("Resource_iop10")
 
 [node name="NoteBlockCard" parent="CardContainer" unique_id=930951584 instance=ExtResource("2_y2dae")]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1, 1)
 focus_neighbor_left = NodePath("../Fluetennis")
 focus_neighbor_top = NodePath("../..")
 focus_neighbor_right = NodePath("../ChatControlCard")
