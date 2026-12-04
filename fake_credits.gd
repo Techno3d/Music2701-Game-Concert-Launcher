@@ -14,7 +14,7 @@ var credits_scene: PackedScene = preload("res://credits.tscn")
 @onready var crack: AudioStreamPlayer = $Break/Crack
 @onready var woosh: AudioStreamPlayer = $Break/Woosh
 var votes := 0
-@export var threshold = 100
+@export var threshold = 1000
 
 @onready var break_timer: Timer = $BreakCreditsTimer
 var already_secret_shown := false
@@ -67,5 +67,4 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_released_by_event("move_next", event) and did_level:
 		get_tree().change_scene_to_packed(credits_scene)	
 	if Input.is_action_just_released_by_event("ui_down", event):
-		print('bruv')
 		secret_level.grab_focus()

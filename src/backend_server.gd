@@ -70,7 +70,6 @@ func send_voting_start(group_elems: Array, candidates: Array):
 
 # poll status
 func poll_status():
-	print("am i doing")
 	var request = JSON.stringify({"command": "get status"})
 	if !_send(request):
 		print("failed to send poll status")
@@ -89,7 +88,6 @@ func start_encore():
 
 # poll status
 func poll_encore_status():
-	print("am i doing")
 	var request = JSON.stringify({"command": "get encore status"})
 	if !_send(request):
 		print("failed to send poll encore status")

@@ -12,6 +12,7 @@ extends PanelContainer
 @export var game_name: String = "Game Name"
 @export var texture: Texture2D
 @export var change_scene_request: SetCurrentProgramSceneObs
+var people_in_attendance := 100
 var is_collected := false
 
 signal collected()
@@ -41,7 +42,7 @@ func _ready() -> void:
 			return
 		var percentages_dict: Dictionary = thing
 		if percentages_dict.has(game_name):
-			voting_label.text = "%d%%" % [percentages_dict[game_name]]
+			voting_label.text = "%d%%" % [percentages_dict[game_name]/people_in_attendance]
 	)
 
 func _unhandled_input(event: InputEvent) -> void:
