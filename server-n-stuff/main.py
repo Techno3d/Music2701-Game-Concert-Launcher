@@ -13,8 +13,8 @@ import threading
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 
-SOCKET_HOST = "167.172.193.63"
-# SOCKET_HOST = "localhost"
+# SOCKET_HOST = "167.172.193.63"
+SOCKET_HOST = "localhost"
 SOCKET_PORT = 8071
 
 
@@ -62,7 +62,10 @@ def launch_api(server):
     )
 
 def process_websocket_commands(data,server):
-    jsoned_msg = json.loads(data)
+    try:
+        jsoned_msg = json.loads(data)
+    except json.JSONDecodeError:
+        return ""
     command = jsoned_msg["command"]
 
     message = ""
@@ -150,10 +153,33 @@ def main():
     api_thread.daemon = True
     api_thread.start()
 
-    run_tcp_socket_connection(server)
+    tcp_thread = threading.Thread(target=run_tcp_socket_connection, args=[server])
+    tcp_thread.daemon = True
+    tcp_thread.start()
 
-    # while True:
-    #     pass
+    while True:
+        message = input("> ")
+        new_message = message
+        match message:
+            case "get result" | "end voting":
+                new_message = '{"command": "get result"}'
+            case "get status":
+                new_message = '{"command": "get status"}'
+            case "get encore result" | "end encore":
+                new_message = '{"command": "get encore result"}'
+            case "get encore status":
+                new_message = '{"command": "get encore status"}'
+            case "start encore":
+                new_message = '{"command": "start encore"}'
+            case x if x.startswith("start vote "):
+                options = x[len("start vote "):].split(', ')
+                new_message = f'{{ "command": "start voting", "group_elements": {options}, "candidates": {options} }}'
+                new_message = new_message.replace("'", '"')
+            case _:
+                new_message = message
+        print(process_websocket_commands(new_message, server))
+
+        
 
 
 
