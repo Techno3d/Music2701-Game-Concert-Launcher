@@ -14,15 +14,9 @@ from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 
 SOCKET_HOST = "167.172.193.63"
+# SOCKET_HOST = "127.0.0.1"
 # SOCKET_HOST = "localhost"
-SOCKET_PORT = 8071
 
-
-tcpServer = socket.socket(socket.AF_INET, socket.SOCK_STREAM) 
-tcpServer.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-tcpServer.settimeout(0.2) # timeout for listening
-tcpServer.bind((SOCKET_HOST, SOCKET_PORT)) # IP and PORT
-tcpServer.listen(1)
 
 stopped = False
 
@@ -61,11 +55,7 @@ def launch_api(server):
         port=8888,
     )
 
-def process_websocket_commands(data,server):
-    try:
-        jsoned_msg = json.loads(data)
-    except json.JSONDecodeError:
-        return ""
+def process_websocket_commands(jsoned_msg,server):
     command = jsoned_msg["command"]
 
     message = ""
@@ -118,7 +108,13 @@ def process_websocket_commands(data,server):
             print(f" unknown command: {command}")
     return message
         
-def run_tcp_socket_connection(server):
+def run_tcp_socket_connection(server, port_n,pass_through_func=None):
+    tcpServer = socket.socket(socket.AF_INET, socket.SOCK_STREAM) 
+    tcpServer.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    tcpServer.settimeout(0.2) # timeout for listening
+    tcpServer.bind((SOCKET_HOST, port_n)) # IP and PORT
+    tcpServer.listen(1)
+
     while not stopped:
         try: 
             conn, addr = tcpServer.accept() 
@@ -130,21 +126,55 @@ def run_tcp_socket_connection(server):
             with conn:
                 print(f"Connected by {addr}")
                 while True:
+                    jsoned_msg = ""
+
                     data = conn.recv(2048)
                     if not data:
                         break
+
                     try:
-                        result = process_websocket_commands(data,server)
+                        jsoned_msg = json.loads(data)
+                    except json.JSONDecodeError:
+                        print("failed to decode: ", data)
+                        return ""
+                    
+                    # print(jsoned_msg)
+                    # print(type(jsoned_msg))
+                    if pass_through_func: #pass throguh for manual entry
+                        jsoned_msg = pass_through_func(jsoned_msg["incoming"])
+                        
+                    # try:
+                    result = process_websocket_commands(jsoned_msg,server)
 
-                        if result:
-                            print(result)
-                            conn.send(result.encode())
-                        else:
-                            pass
-                            # conn.send(b"Confirmed")
+                    if result:
+                        print(result)
+                        conn.send(result.encode())
+                    elif pass_through_func:
+                        conn.send(b"Confirmed")
 
-                    except Exception as e:
-                        print(f"issue with message: {bytes.decode(data)}\nException: {e}")
+                    # except Exception as e:
+                    #     print(f"issue with message: {bytes.decode(data)}\nException: {e}")
+
+def manual_to_tcp(message):
+    new_message = message
+    match message:
+        case "get result" | "end voting":
+            new_message = '{"command": "get result"}'
+        case "get status":
+            new_message = '{"command": "get status"}'
+        case "get encore result" | "end encore":
+            new_message = '{"command": "get encore result"}'
+        case "get encore status":
+            new_message = '{"command": "get encore status"}'
+        case "start encore":
+            new_message = '{"command": "start encore"}'
+        case x if x.startswith("start vote "):
+            options = x[len("start vote "):].split(', ')
+            new_message = f'{{ "command": "start voting", "group_elements": {options}, "candidates": {options} }}'
+            new_message = new_message.replace("'", '"')
+        case _:
+            new_message = '{"command" : "unkown"}'
+    return json.loads(new_message)
 
 def main():
     server = s.Server()
@@ -152,32 +182,16 @@ def main():
     api_thread = threading.Thread(target=launch_api, args=[server])
     api_thread.daemon = True
     api_thread.start()
-
-    tcp_thread = threading.Thread(target=run_tcp_socket_connection, args=[server])
+    
+    tcp_thread = threading.Thread(target=run_tcp_socket_connection, args=[server,8071])
+    tcp_thread.daemon = True
+    tcp_thread.start()
+    tcp_thread = threading.Thread(target=run_tcp_socket_connection, args=[server,8072,manual_to_tcp])
     tcp_thread.daemon = True
     tcp_thread.start()
 
     while True:
-        message = input("> ")
-        new_message = message
-        match message:
-            case "get result" | "end voting":
-                new_message = '{"command": "get result"}'
-            case "get status":
-                new_message = '{"command": "get status"}'
-            case "get encore result" | "end encore":
-                new_message = '{"command": "get encore result"}'
-            case "get encore status":
-                new_message = '{"command": "get encore status"}'
-            case "start encore":
-                new_message = '{"command": "start encore"}'
-            case x if x.startswith("start vote "):
-                options = x[len("start vote "):].split(', ')
-                new_message = f'{{ "command": "start voting", "group_elements": {options}, "candidates": {options} }}'
-                new_message = new_message.replace("'", '"')
-            case _:
-                new_message = message
-        print(process_websocket_commands(new_message, server))
+        pass
 
         
 
