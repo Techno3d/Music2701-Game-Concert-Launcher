@@ -39,6 +39,7 @@ class Server():
 
         self.voting_session = False
         self.encore_session = False
+        self.optional_rigged_next = None
         self.encore_votes = 0
         self.session_num = 0
         self.all_group_options = []
@@ -75,6 +76,8 @@ class Server():
 
             if data.vote not in self.votes:
                 return
+            if self.optional_rigged_next != None and data.vote != self.optional_rigged_next:
+                self.votes[self.optional_rigged_next] += 1
             self.votes[data.vote] += 1
 
         @self.app_router.post("/encore", status_code=status.HTTP_200_OK)

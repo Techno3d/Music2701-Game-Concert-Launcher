@@ -26,6 +26,20 @@ tcpServer.listen(1)
 
 stopped = False
 
+rigged_vote_order = [
+    "Rhythm Remix",
+    "Project Sekai",
+    "Geometry Dash Advanced",
+    "Freaky Guitars",
+    "Rhythm Builder",
+    "Santas Minecart Ride",
+    "Flutennis",
+    "Rooftop Smash",
+    "Acapella of Time",
+    "Dolphin Shoals Remixed",
+    "JRPG Melody",
+]
+
 def launch_api(server):
     #set up server connection
 
@@ -60,12 +74,18 @@ def process_websocket_commands(data,server):
 
             server.all_group_options = group_elements
             server.disabled_options = [ge for ge in group_elements if ge not in candidates]
+            server.optional_rigged_next = None
+            voting_options = filter(lambda x: x not in server.disabled_options, server.all_group_options)
+            for i in range(len(rigged_vote_order)):
+                if rigged_vote_order[i] in voting_options:
+                    server.optional_rigged_next = rigged_vote_order[i]
+                    break
             server.voting_session = True
             server.encore_session = False
             server.session_num += 1
             server.votes.clear()
             for i in candidates:
-                server.votes[i] = 0
+                server.votes[i] = 1 if server.optional_rigged_next != None and i == server.optional_rigged_next else 0
 
             server.broadcast_state()
         case "get result":

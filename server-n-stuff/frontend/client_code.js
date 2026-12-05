@@ -4,8 +4,8 @@ const params = new URLSearchParams(location.search);
 const API_URL = (params.get("api") ||
     (location.protocol === "file:" ? "http://167.172.193.63:8888" : location.origin)).replace(/\/?$/, "/");
 
-// Ask "A to confirm" before a vote is sent (votes are locked in, so taps shouldn't be accidents).
-const CONFIRM_VOTE = true;
+// A single press submits the vote; votes are locked in once sent.
+const CONFIRM_VOTE = false;
 
 // Option name (as sent in all_options) -> image. Replace these paths when the final art arrives.
 // Any option without an entry (or with a broken image) gets a generated colour card showing its name.
