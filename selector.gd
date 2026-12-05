@@ -97,7 +97,7 @@ func start_voting(cards: Array[GameCard], cards_to_be_collected: Array[GameCard]
 	vote_shade.hide()
 	
 	hacky_cards_to_be_collected = cards_to_be_collected
-	var timer = get_tree().create_timer(3)
+	var timer = get_tree().create_timer(30)
 	curr_timer = timer
 	var card_names: Array = cards.map(func(x: GameCard): return x.game_name)
 	var cards_to_be_collected_names: Array = cards_to_be_collected.map(func(x: GameCard): return x.game_name)
