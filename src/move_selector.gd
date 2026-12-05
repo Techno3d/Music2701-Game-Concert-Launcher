@@ -32,6 +32,7 @@ func _ready() -> void:
 		is_focused = false
 		hide()
 	)
+	left_arrow.hide()
 	anim_player.play("Arrow Suggest")
 	var anim := anim_player.get_animation("Arrow Suggest")
 	anim.loop_mode = Animation.LOOP_LINEAR

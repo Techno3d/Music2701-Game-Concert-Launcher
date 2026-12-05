@@ -16,6 +16,21 @@
 font = ExtResource("5_vfsr3")
 font_size = 60
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qpyce"]
+bg_color = Color(0.19735605, 0.2910193, 0.6515727, 0.44705883)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_hdw6j"]
+font = ExtResource("5_vfsr3")
+font_size = 20
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7svuk"]
 draw_center = false
 border_width_left = 8
@@ -178,6 +193,36 @@ grow_vertical = 2
 text = "Begin Adventure"
 label_settings = SubResource("LabelSettings_7svuk")
 
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1409409762]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 30
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=119283452]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpyce")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer" unique_id=784439670]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=2086303115]
+layout_mode = 2
+text = "QR Code to vote: "
+label_settings = SubResource("LabelSettings_hdw6j")
+
+[node name="QRCode" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=1981854804]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(150, 150)
+layout_mode = 2
+texture = ExtResource("8_n7q7y")
+expand_mode = 1
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1956616292]
 
 [node name="MoveSelector" type="Panel" parent="CanvasLayer" unique_id=157872628]
@@ -262,6 +307,7 @@ stream = ExtResource("8_71e8h")
 volume_db = 4.0
 
 [node name="VotingLayer" type="CanvasLayer" parent="." unique_id=288910520]
+visible = false
 
 [node name="MarginContainer" type="MarginContainer" parent="VotingLayer" unique_id=2099092513]
 anchors_preset = 15
