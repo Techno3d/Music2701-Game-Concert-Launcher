@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cn8vfxcppmjbq" path="res://resources/tile_0002.png" id="5_dy7ct"]
 [ext_resource type="Texture2D" uid="uid://ccgglsmnfek1c" path="res://resources/tile_0003.png" id="6_0o4t1"]
 [ext_resource type="AudioStream" uid="uid://c8682vd5asg7h" path="res://resources/scratch_001.ogg" id="9_dy7ct"]
-[ext_resource type="AudioStream" uid="uid://cwkxvafbrsu31" path="res://resources/kirby_bubbly_clouds_menu.mp3" id="10_0o4t1"]
+[ext_resource type="AudioStream" uid="uid://bthvs5awvnpop" path="res://resources/the_homebrew_channel.mp3" id="10_0o4t1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7svuk"]
 shader = ExtResource("2_fu7sn")

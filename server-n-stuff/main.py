@@ -13,8 +13,8 @@ import threading
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 
-# SOCKET_HOST = "167.172.193.63"
-SOCKET_HOST = "localhost"
+SOCKET_HOST = "167.172.193.63"
+# SOCKET_HOST = "localhost"
 SOCKET_PORT = 8071
 
 
