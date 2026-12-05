@@ -14,7 +14,7 @@ var credits_scene: PackedScene = preload("res://credits.tscn")
 @onready var crack: AudioStreamPlayer = $Break/Crack
 @onready var woosh: AudioStreamPlayer = $Break/Woosh
 var votes := 0
-@export var threshold = 1000
+@export var threshold = 600
 
 @onready var break_timer: Timer = $BreakCreditsTimer
 var already_secret_shown := false

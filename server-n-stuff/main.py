@@ -75,7 +75,7 @@ def process_websocket_commands(data,server):
             server.all_group_options = group_elements
             server.disabled_options = [ge for ge in group_elements if ge not in candidates]
             server.optional_rigged_next = None
-            voting_options = filter(lambda x: x not in server.disabled_options, server.all_group_options)
+            voting_options = list(filter(lambda x: x not in server.disabled_options, server.all_group_options))
             for i in range(len(rigged_vote_order)):
                 if rigged_vote_order[i] in voting_options:
                     server.optional_rigged_next = rigged_vote_order[i]
